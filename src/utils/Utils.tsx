@@ -5,4 +5,9 @@ function checkResponse(response: Response) {
   return response;
 }
 
-export { checkResponse };
+function movieImage(backdrop: string) {
+  const img = `https://image.tmdb.org/t/p/original/${backdrop}`
+  return img
+}
+
+export { checkResponse, movieImage };

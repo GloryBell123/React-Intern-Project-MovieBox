@@ -1,10 +1,6 @@
 import MovieRowViewModel from "./MovieRowViewModel.ts";
 import MovieCard from "./MovieCard/MovieCard.tsx";
-
-type Genre = {
-  id: number;
-  name: string;
-};
+import { type Genre } from "../../../types/service.ts";
 
 function GenreMovieRow({ genre }: { genre: Genre }) {
   const { movies, isPending, isError, retry, selectMovie } = MovieRowViewModel(genre.id);

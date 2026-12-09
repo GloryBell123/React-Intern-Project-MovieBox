@@ -1,72 +1,58 @@
 import { useQuery } from '@tanstack/react-query';
 import { useDispatch } from 'react-redux';
-import type { AppDispatch } from '../../../store';
-import { getMoviesByGenre, getGenreList, getTrending, getPopular, getTopRated } from '../../../services/Services.tsx';
+import { type AppDispatch } from '../../../store';
+import { getMovies, getGenreList } from '../../../services/Services.tsx';
+import { type MovieFetch } from '../../../types/service.ts';
 import { openMovie } from '../../../store/reducers/ui/action';
 
-export function GenreList() {
-  return useQuery({
-    queryKey: ['genresList'],
-    queryFn: () => getGenreList(),
-  });
-}
-
-export function TrendingList() {
-  return useQuery({
-    queryKey: ['trending'],
-    queryFn: () => getTrending(),
-  });
-}
-
-export function PopularList() {
-  return useQuery({
-    queryKey: ['popular'],
-    queryFn: () => getPopular(),
-  });
-}
-
-export function TopRatedList() {
-  return useQuery({
-    queryKey: ['topRated'],
-    queryFn: () => getTopRated(),
+function useFetchData(movie: MovieFetch, enabled = true) {
+  return useQuery({                 // return useQuery ได้ data, isPending, isError, refetch
+    queryKey: ['movies', movie],
+    queryFn: () => getMovies(movie),
+    enabled
   });
 }
 
 export default function MovieRowViewModel(genreId?: number) {
   const dispatch = useDispatch<AppDispatch>();
 
-  const { data: genreList, isPending: isGenrePending, isError: isGenreError, refetch: genreRefetch} = GenreList();
-  const { data: trendList, isPending: isTrendPending, isError: isTrendError, refetch: trendRefetch } = TrendingList();
-  const { data: popularList, isPending: isPopularPending, isError: isPopularError, refetch: popularRefetch } = PopularList();
-  const { data: topRatedList, isPending: isTopRatedPending, isError: isTopRatedError, refetch: topRatedRefetch } = TopRatedList();
-
-  const { data, isPending, isError, refetch } = useQuery({
-    queryKey: ['genre', genreId],
-    queryFn: () => getMoviesByGenre(genreId!),
-    enabled: !!genreId,
+  const {
+    data: genreList, isPending: isGenrePending, isError: isGenreError, refetch: genreRefetch,} = useQuery({
+    queryKey: ['genresList'],
+    queryFn: getGenreList,
   });
 
+  const topRated = useFetchData({ category: 'top_rated' });
+  const popular = useFetchData({ category: 'popular' });
+  const trending = useFetchData({ category: 'trending' });
+  const genre = useFetchData( { category: 'genre', genreId: genreId! }, !!genreId);
+
   return {
-    topRatedData: topRatedList?.results ?? [],
-    isTopRatedPending,
-    isTopRatedError,
-    retryTopRated: topRatedRefetch,
-    popularData: popularList?.results ?? [],
-    isPopularPending,
-    isPopularError,
-    retryPopular: popularRefetch,
-    trendData: trendList?.results ?? [],
-    isTrendPending,
-    isTrendError,
-    retryTrend: trendRefetch,
+    topRatedData: topRated.data?.results ?? [],
+    isTopRatedPending: topRated.isPending,
+    isTopRatedError: topRated.isError,
+    retryTopRated: topRated.refetch,
+
+    popularData: popular.data?.results ?? [],
+    isPopularPending: popular.isPending,
+    isPopularError: popular.isError,
+    retryPopular: popular.refetch,
+
+    trendData: trending.data?.results ?? [],
+    isTrendPending: trending.isPending,
+    isTrendError: trending.isError,
+    retryTrend: trending.refetch,
+
     genreData: genreList?.genres ?? [],
     isGenrePending,
     isGenreError,
     retryGenre: genreRefetch,
-    movies: data?.results ?? [],    // ถ้าซ้ายเป็น null & undefined ให้ return ขวา
-    isPending,
-    isError,
-    retry: refetch,
+
+    movies: genre.data?.results ?? [],
+    isPending: genre.isPending,
+    isError: genre.isError,
+    retry: genre.refetch,
+
     selectMovie: (id: number) => dispatch(openMovie(id)),
   };
 }

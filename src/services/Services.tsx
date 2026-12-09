@@ -1,118 +1,37 @@
 import { checkResponse } from '../utils/Utils.tsx';
+import { type data, type genreList, type MovieFetch } from '../types/service.ts';
+
 const token = import.meta.env.VITE_TMDB_TOKEN;
 
-export interface data {
-  page: number
-  results: Result[]
-  total_pages: number
-  total_results: number
-}
-
-export interface Result {
-  adult: boolean
-  backdrop_path: string
-  genre_ids: number[]
-  id: number
-  title: string
-  original_language: string
-  original_title: string
-  overview: string
-  popularity: number
-  poster_path: string
-  release_date: string
-  softcore: boolean
-  video: boolean
-  vote_average: number
-  vote_count: number
-  media_type?: string
-}
-
-export interface genreList {
-  genres: Genre[]
-}
-
-export interface Genre {
-  id: number
-  name: string
-}
-
 // Promise return generic type
-async function getMoviesByGenre(genreId: number):Promise<data> {
-  const response = await fetch(`https://api.themoviedb.org/3/discover/movie?with_genres=${genreId}&page=1`, {         //เปลี่ยนรับค่า page = ${number}
+async function request<data>(endpoint: string): Promise<data> {
+  const response = await fetch(`https://api.themoviedb.org/3${endpoint}`, {
     method: 'GET',
     headers: {
       Authorization: `Bearer ${token}`,
       accept: 'application/json',
     },
   });
-
+  
   checkResponse(response);
-
-  const data = await response.json();
-  return data;
+  return response.json();
 }
 
-async function getGenreList():Promise<genreList> {
-  const response = await fetch(`https://api.themoviedb.org/3/genre/movie/list`, {
-    method: 'GET',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      accept: 'application/json',
-    },
-  });
+export async function getMovies(movie: MovieFetch): Promise<data> {
+  const page = movie.page ?? 1;
 
-  checkResponse(response);
-
-  const data = await response.json();
-  console.log(data)
-  return data;
+  switch (movie.category) {
+    case 'genre':
+      return request<data>(`/discover/movie?with_genres=${movie.genreId}&page=${page}`);
+    case 'trending':
+      return request<data>(`/trending/movie/week?page=${page}`);
+    case 'popular':
+      return request<data>(`/movie/popular?page=${page}`);
+    case 'top_rated':
+      return request<data>(`/movie/top_rated?page=${page}`);
+  }
 }
 
-async function getTrending():Promise<data>  {
-  const response = await fetch(`https://api.themoviedb.org/3/trending/movie/week`, {
-    method: 'GET',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      accept: 'application/json',
-    },
-  });
-
-  checkResponse(response);
-
-  const data = await response.json();
-  return data;
+export async function getGenreList(): Promise<genreList> {
+  return request<genreList>('/genre/movie/list');
 }
-
-async function getPopular():Promise<data>  {
-  const response = await fetch(`https://api.themoviedb.org/3/movie/popular`, {
-    method: 'GET',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      accept: 'application/json',
-    },
-  });
-
-  checkResponse(response);
-
-  const data = await response.json();
-  return data;
-}
-
-async function getTopRated():Promise<data>  {
-  const response = await fetch(`https://api.themoviedb.org/3/movie/top_rated`, {
-    method: 'GET',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      accept: 'application/json',
-    },
-  });
-
-  checkResponse(response);
-
-  const data = await response.json();
-  return data;
-}
-
-
-
-export { getMoviesByGenre, getGenreList, getTrending, getPopular, getTopRated };
