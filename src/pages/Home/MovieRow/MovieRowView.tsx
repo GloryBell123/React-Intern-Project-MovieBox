@@ -22,19 +22,23 @@ function GenreMovieRow({ genre }: { genre: Genre }) {
 export default function MovieRowView() {
   const {
     selectMovie,
+
     trendData,
     isTrendPending,
     isTrendError,
     retryTrend,
+
     popularData,
     isPopularPending,
     isPopularError,
     retryPopular,
+
     topRatedData,
     isTopRatedPending,
     isTopRatedError,
     retryTopRated,
-    genreData,
+
+    genreList,
     isGenrePending,
     isGenreError,
     retryGenre,
@@ -79,7 +83,7 @@ export default function MovieRowView() {
       </div>
 
       <div className="flex flex-col gap-10">
-        {(genreData ?? []).map((g: Genre) => (
+        {(genreList ?? []).map((g: Genre) => (
           <GenreMovieRow key={g.id} genre={g} />
         ))}
       </div>

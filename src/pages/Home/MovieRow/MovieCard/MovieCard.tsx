@@ -10,6 +10,8 @@ type MovieGenreRowProps = {
   selectMovie: (id: number) => UiAction;
 };
 
+
+
 export default function MovieCardGenre ({ isPending, isError, data, retry, selectMovie }: MovieGenreRowProps) {
 
 
