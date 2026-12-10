@@ -2,7 +2,7 @@ import { type Result } from "../../../../types/service";
 import { type UiAction } from "../../../../store/reducers/ui/type";
 import { movieImage } from "../../../../utils/Utils";
 
-type MovieGenreRowProps = {
+type MovieRowProps = {
   isPending: boolean;
   isError: boolean;
   data: Result[];
@@ -10,10 +10,7 @@ type MovieGenreRowProps = {
   selectMovie: (id: number) => UiAction;
 };
 
-
-
-export default function MovieCardGenre ({ isPending, isError, data, retry, selectMovie }: MovieGenreRowProps) {
-
+export default function MovieCardView ({ isPending, isError, data, retry, selectMovie }: MovieRowProps) {
 
     if (isPending) return <div>Loading...</div>;
     if (isError) return <button onClick={() => retry()}>Retry</button>;
@@ -23,7 +20,7 @@ export default function MovieCardGenre ({ isPending, isError, data, retry, selec
             {data.map((d) => (
             <button key={d.id}
                 className="group flex flex-col border-5 border-gray-300 rounded-lg hover:border-red-500 hover:border-2 hover:scale-110 hover:z-10 relative shrink-0 w-80" 
-                onClick={() => selectMovie(d.id)}>   {/* ยังไม่ได้ทำ selectMovie ---- กดแล้วต้องขึ้น Modal */}
+                onClick={() => selectMovie(d.id)}>
                 <div>
                     <img
                         src={movieImage(d.backdrop_path)}

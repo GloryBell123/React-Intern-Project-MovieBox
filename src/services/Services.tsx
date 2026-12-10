@@ -1,5 +1,6 @@
 import { checkResponse } from '../utils/Utils.tsx';
 import { type data, type genreList, type MovieFetch, type MovieDetail } from '../types/service.ts';
+import { type MovieId } from '../store/reducers/ui/type.ts';
 
 const token = import.meta.env.VITE_TMDB_TOKEN;
 
@@ -36,6 +37,6 @@ export async function getGenreList(): Promise<genreList> {
   return request<genreList>('/genre/movie/list');
 }
 
-export async function getMovieDetail(movieId: number): Promise<MovieDetail> {
+export async function getMovieDetail(movieId: MovieId): Promise<MovieDetail> {
   return request<MovieDetail>(`/movie/${movieId}?append_to_response=videos`)
 }

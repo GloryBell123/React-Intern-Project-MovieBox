@@ -1,5 +1,5 @@
 import { Outlet } from "react-router";
-import NavbarView from "./Navbar/NavbarView.tsx";
+import NavbarView from "../Navbar/NavbarView";
 
 export default function MainLayout() {  
 
