@@ -1,12 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { useDispatch } from "react-redux";
-import { type AppDispatch } from "../../../store";
+import { type AppDispatch } from "../../store";
 import {
   getMovies,
   getGenreList,
-} from "../../../services/Services.tsx";
-import { type MovieFetch } from "../../../types/service.ts";
-import { openMovie } from "../../../store/reducers/ui/action";
+} from "../../services/Services.tsx";
+import { type MovieFetch } from "../../types/service.ts";
+import { openMovie } from "../../store/reducers/ui/action";
 
 function useFetchData(movie: MovieFetch, enabled = true) {
   return useQuery({

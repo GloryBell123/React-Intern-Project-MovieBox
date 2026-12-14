@@ -5,9 +5,15 @@ function checkResponse(response: Response) {
   return response;
 }
 
-function movieImage(backdrop: string) {
-  const img = `https://image.tmdb.org/t/p/original/${backdrop}`
+function movieImage(backdrop: string | undefined) {
+  const img = `https://image.tmdb.org/t/p/w500/${backdrop}`
   return img
 }
 
-export { checkResponse, movieImage };
+function runtimeConvert(runtime: number) {
+  const hour = Math.floor(runtime / 60);
+  const minute = runtime % 60;
+  return `${hour} hour ${minute} minute`;
+}
+
+export { checkResponse, movieImage, runtimeConvert };

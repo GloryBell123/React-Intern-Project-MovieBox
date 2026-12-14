@@ -1,4 +1,4 @@
-import MovieRowViewModel from "./MovieRowViewModel.ts";
+import MovieRowViewModel from "../HomeVIewModel.ts";
 import MovieCard from "./MovieCard/MovieCardView.tsx";
 import { type Genre } from "../../../types/service.ts";
 import MovieModalView from "../../../components/MovieModal/MovieModalView.tsx";
@@ -10,7 +10,7 @@ function GenreMovieRow({ genre }: { genre: Genre }) {
 
   return (
     <div className="flex flex-col">
-      <div className="text-[30px] font-bold">{genre.name}</div>
+      <div className="text-[30px] font-bold scroll-mt-20" id={genre.name}>{genre.name}</div>
       <MovieCard
         isPending={isPending}
         isError={isError}
