@@ -1,4 +1,4 @@
-import MovieRowViewModel from "../HomeVIewModel.ts";
+import HomeViewModel from "../HomeViewModel.ts";
 import MovieCard from "./MovieCard/MovieCardView.tsx";
 import { type Genre } from "../../../types/service.ts";
 import MovieModalView from "../../../components/MovieModal/MovieModalView.tsx";
@@ -6,11 +6,11 @@ import { useSelector } from "react-redux";
 import { type RootState } from "../../../store/rootReducer.ts";
 
 function GenreMovieRow({ genre }: { genre: Genre }) {
-  const { movies, isPending, isError, retry, selectMovie } = MovieRowViewModel(genre.id);
+  const { movies, isPending, isError, retry, selectMovie } = HomeViewModel(genre.id);
 
   return (
     <div className="flex flex-col">
-      <div className="text-[30px] font-bold scroll-mt-20" id={genre.name}>{genre.name}</div>
+      <div className="text-[16px] md:text-[30px] font-bold scroll-mt-20 ml-3" id={genre.name}>{genre.name}</div>
       <MovieCard
         isPending={isPending}
         isError={isError}
@@ -45,7 +45,7 @@ export default function MovieRowView() {
     isGenrePending,
     isGenreError,
     retryGenre,
-  } = MovieRowViewModel();
+  } = HomeViewModel();
 
   const selectedMovieId = useSelector((state: RootState) => state.ui.selectedMovieId)
 
@@ -56,7 +56,7 @@ export default function MovieRowView() {
   return (
     <div className="flex flex-col gap-10">
       <div className="flex flex-col">
-        <div className="text-[30px] font-bold">Trending</div>
+        <div className="text-[16px] md:text-[30px] font-bold ml-3">Trending</div>
         <MovieCard
           isPending={isTrendPending}
           isError={isTrendError}
@@ -67,7 +67,7 @@ export default function MovieRowView() {
       </div>
 
       <div className="flex flex-col">
-        <div className="text-[30px] font-bold">Popular</div>
+        <div className="text-[16px] md:text-[30px] font-bold ml-3">Popular</div>
         <MovieCard
           isPending={isPopularPending}
           isError={isPopularError}
@@ -78,7 +78,7 @@ export default function MovieRowView() {
       </div>
 
       <div className="flex flex-col">
-        <div className="text-[30px] font-bold">Top Rated</div>
+        <div className="text-[16px] md:text-[30px] font-bold ml-3">Top Rated</div>
         <MovieCard
           isPending={isTopRatedPending}
           isError={isTopRatedError}

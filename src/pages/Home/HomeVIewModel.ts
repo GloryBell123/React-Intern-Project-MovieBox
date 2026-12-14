@@ -1,12 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
-import { useDispatch } from "react-redux";
-import { type AppDispatch } from "../../store";
+import { useDispatch, useSelector } from "react-redux";
+import { type RootState } from "../../store/rootReducer.ts";
+import { type AppDispatch } from "../../store/index.ts";
+import { type MovieFetch } from "../../types/service.ts";
 import {
   getMovies,
   getGenreList,
 } from "../../services/Services.tsx";
-import { type MovieFetch } from "../../types/service.ts";
-import { openMovie } from "../../store/reducers/ui/action";
+import { openMovie } from "../../store/reducers/ui/action.ts";
 
 function useFetchData(movie: MovieFetch, enabled = true) {
   return useQuery({
@@ -17,8 +18,9 @@ function useFetchData(movie: MovieFetch, enabled = true) {
   });
 }
 
-export default function MovieRowViewModel(genreId?: number) {
+export default function HomeViewModel(genreId?: number) {
   const dispatch = useDispatch<AppDispatch>();
+  const viewMode = useSelector((state: RootState) => state.ui.viewMode);
 
   const {
     data: genreList,
@@ -62,5 +64,6 @@ export default function MovieRowViewModel(genreId?: number) {
     retry: genre.refetch,
 
     selectMovie: (id: number) => dispatch(openMovie(id)),
+    viewMode,
   };
 }

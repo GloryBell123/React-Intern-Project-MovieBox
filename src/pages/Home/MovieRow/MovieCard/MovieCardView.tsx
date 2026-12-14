@@ -21,7 +21,7 @@ export default function MovieCardView ({ isPending, isError, data, retry, select
             <button key={d.id}
                 className="group flex flex-col border-5 border-gray-300 rounded-lg
                         hover:border-red-500 hover:border-2 hover:scale-110 hover:z-10 transition-scale duration-200
-                        relative shrink-0 w-80" 
+                        relative shrink-0 w-40 sm:w-80"
                 onClick={() => selectMovie(d.id)}>
                 <div>
                     <img
