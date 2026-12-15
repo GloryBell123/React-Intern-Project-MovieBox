@@ -6,7 +6,10 @@ import {
   type ColumnDef,
 } from '@tanstack/react-table';
 import HomeViewModel from "../HomeViewModel";
-import { useState } from "react";
+import { useState, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { getMovies } from "../../../services/Services";
+import { type MovieFetch } from "../../../types/service";
 
 const columns: ColumnDef<Result>[] = [
   { accessorKey: 'title', header: 'ชื่อเรื่อง', size: 100},
@@ -15,19 +18,41 @@ const columns: ColumnDef<Result>[] = [
   { accessorKey: 'popularity', header: 'ความนิยม', size:50, cell: ({ getValue }) => Math.round(Number(getValue())), },
 ];
 
+function useFetchData(movie: MovieFetch, enabled = true) {
+  return useQuery({
+    queryKey: ["movies", movie],
+    queryFn: () => getMovies(movie),
+    enabled,
+  });}
 
 export default function MovieTableView() {
 
-  const { genreList, movies, trendData, popularData, topRatedData } = HomeViewModel();
+  const { genreList, trendData, popularData, topRatedData } = HomeViewModel();
 
-  const [category, setCatagory] = useState("");
+  const [category, setCatagory] = useState("trending");
+  const [genreListID, setgenreListID] = useState<number>();
+
+  const genre = useFetchData({ category: "genre", genreId: genreListID! }, !!genreListID,);
+
+  const selectedData = useMemo(() => {
+    switch (category) {
+      case 'trending':
+        return trendData ?? [];
+      case 'popular':
+        return popularData ?? [];
+      case 'topRated':
+        return topRatedData ?? [];
+      default:
+        setgenreListID(Number(category))
+        return genre.data?.results ?? [];
+    }
+  }, [category, trendData, popularData, topRatedData, genre.data]);
 
   const table = useReactTable({
-    data: trendData,
+    data: selectedData,
     columns,
     getCoreRowModel: getCoreRowModel(),
   });
-  console.log(table.getHeaderGroups())
 
   return (
     <div className="flex flex-col mx-10 justify-center">
@@ -43,13 +68,13 @@ export default function MovieTableView() {
             Top Rated
           </option>
             {(genreList ?? []).map((g: Genre) => (
-              <option key={g.id} className="text-black" value={g.name}>
+              <option key={g.id} className="text-black" value={g.id}>
                 {g.name}
               </option>
             ))}
         </select>
       </div>
-      <table className={`w=${table.getTotalSize()}`}>
+      <table className={`w-${table.getTotalSize()}`}>
         <thead>
           {table.getHeaderGroups().map((headergroup) =>  (
             <tr key={headergroup.id}>

@@ -7,6 +7,7 @@ import { type RootState } from "../../../store/rootReducer.ts";
 
 function GenreMovieRow({ genre }: { genre: Genre }) {
   const { movies, isPending, isError, retry, selectMovie } = HomeViewModel(genre.id);
+  console.log(movies)
 
   return (
     <div className="flex flex-col">
