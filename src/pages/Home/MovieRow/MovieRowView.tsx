@@ -1,13 +1,9 @@
 import HomeViewModel from "../HomeViewModel.ts";
 import MovieCard from "./MovieCard/MovieCardView.tsx";
 import { type Genre } from "../../../types/service.ts";
-import MovieModalView from "../../../components/MovieModal/MovieModalView.tsx";
-import { useSelector } from "react-redux";
-import { type RootState } from "../../../store/rootReducer.ts";
 
 function GenreMovieRow({ genre }: { genre: Genre }) {
-  const { movies, isPending, isError, retry, selectMovie } = HomeViewModel(genre.id);
-  console.log(movies)
+  const { movies, isPending, isError, retry, selectMovie, handleOnClickMovie } = HomeViewModel(genre.id);
 
   return (
     <div className="flex flex-col">
@@ -18,6 +14,7 @@ function GenreMovieRow({ genre }: { genre: Genre }) {
         data={movies}
         retry={retry}
         selectMovie={selectMovie}
+        handleOnClickMovie={handleOnClickMovie}
       />
     </div>
   );
@@ -26,6 +23,7 @@ function GenreMovieRow({ genre }: { genre: Genre }) {
 export default function MovieRowView() {
   const {
     selectMovie,
+    handleOnClickMovie,
 
     trendData,
     isTrendPending,
@@ -48,11 +46,8 @@ export default function MovieRowView() {
     retryGenre,
   } = HomeViewModel();
 
-  const selectedMovieId = useSelector((state: RootState) => state.ui.selectedMovieId)
-
   if (isGenrePending) return <div>Loading Row...</div>;
   if (isGenreError) return <button onClick={() => retryGenre()}>Retry</button>;
- 
 
   return (
     <div className="flex flex-col gap-10">
@@ -64,6 +59,7 @@ export default function MovieRowView() {
           data={trendData}
           retry={retryTrend}
           selectMovie={selectMovie}
+          handleOnClickMovie={handleOnClickMovie}
         />
       </div>
 
@@ -75,6 +71,7 @@ export default function MovieRowView() {
           data={popularData}
           retry={retryPopular}
           selectMovie={selectMovie}
+          handleOnClickMovie={handleOnClickMovie}
         />
       </div>
 
@@ -86,6 +83,7 @@ export default function MovieRowView() {
           data={topRatedData}
           retry={retryTopRated}
           selectMovie={selectMovie}
+          handleOnClickMovie={handleOnClickMovie}
         />
       </div>
 
@@ -94,9 +92,6 @@ export default function MovieRowView() {
           <GenreMovieRow key={g.id} genre={g} />
         ))}
       </div>
-
-      {!!selectedMovieId && <MovieModalView movieId={selectedMovieId}/> }
-      
     </div>
   );
 }

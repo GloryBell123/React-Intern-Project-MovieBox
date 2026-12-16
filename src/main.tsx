@@ -25,7 +25,7 @@ createRoot(document.getElementById('root')!).render(
 
     <Provider store={store}>
       <QueryClientProvider client={queryClient}>
-        <RouterProvider router={router} />,
+        <RouterProvider router={router} />
       </QueryClientProvider>
-    </Provider>,
+    </Provider>
 )

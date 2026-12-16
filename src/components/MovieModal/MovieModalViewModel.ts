@@ -2,9 +2,9 @@ import { useDispatch } from "react-redux";
 import { useQuery } from "@tanstack/react-query";
 import { type AppDispatch } from "../../store/index.ts";
 import { getMovieDetail } from "../../services/Services.tsx";
-import { closeMovie } from "../../store/reducers/ui/action.ts";
 import { type MovieId } from "../../store/reducers/ui/type.ts";
 import { useRef } from "react";
+import { closeModal } from "../../store/reducers/openModal/action.ts";
 
 export default function MovieModalViewModel({movieId}: { movieId: MovieId }) {
   const dispatch = useDispatch<AppDispatch>();  
@@ -12,12 +12,12 @@ export default function MovieModalViewModel({movieId}: { movieId: MovieId }) {
   const modalRef = useRef(null);
   const clickBackground = (e: React.MouseEvent<HTMLDivElement> ) => {
     if(modalRef.current === e.target) {
-      dispatch(closeMovie());
+      dispatch(closeModal());
     }
   }
   const pressESC = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if(e.key === "Escape") {
-      dispatch(closeMovie());
+      dispatch(closeModal());
     }
   }
 
@@ -32,12 +32,16 @@ export default function MovieModalViewModel({movieId}: { movieId: MovieId }) {
     (v) => v.type === "Trailer" && v.site === "YouTube"
   );
 
+    const handleOnCloseModal = () => {
+      dispatch(closeModal())
+    }
+
   return {
     movieDetail,
     isPending,
     isError,
     refetch,
-    onClose: () => dispatch(closeMovie()),
+    handleOnCloseModal,
     modalRef,
     clickBackground,
     pressESC,

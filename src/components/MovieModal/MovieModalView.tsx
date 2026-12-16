@@ -1,6 +1,6 @@
 import MovieModalViewModel from "./MovieModalViewModel.ts";
 import { type MovieId } from "../../store/reducers/ui/type.ts";
-import { runtimeConvert, movieImage } from "../../utils/Utils.tsx";
+import { runtimeConvert, movieImage, trailerLink } from "../../utils/Utils.tsx";
 
 function MovieModalView({ movieId }: { movieId: MovieId }) {
   const {
@@ -12,7 +12,7 @@ function MovieModalView({ movieId }: { movieId: MovieId }) {
     clickBackground,
     modalRef,
     trailer,
-    onClose,
+    handleOnCloseModal,
   } = MovieModalViewModel({ movieId });
 
   if (isPending)
@@ -35,17 +35,17 @@ function MovieModalView({ movieId }: { movieId: MovieId }) {
         <div className="flex bg-black rounded-xl p-4 relative">
           {trailer ? (
             <iframe
-              src={`https://www.youtube.com/embed/${trailer.key}`}
+              src= {trailerLink(trailer.key)}
               className="aspect-video rounded-lg"
             />
           ) : (
             <img src={movieImage(movieDetail?.backdrop_path)} />
           )}
-          <div className="font-bold text-[30px] absolute bottom-0">
+          <div className="font-bold text-[30px] absolute bottom-0 text-white">
             {movieDetail?.title}
           </div>
           <button
-            onClick={onClose}
+            onClick={handleOnCloseModal}
             className="flex border rounded-full sm:w-8 sm:h-8 w-5 h-5 items-center justify-center cursor-pointer hover:bg-gray-700 absolute top-3 right-3"
           >
             X
@@ -57,10 +57,10 @@ function MovieModalView({ movieId }: { movieId: MovieId }) {
             <div className="flex flex-col gap-1">
               <div className="flex gap-1">
                 <span className="text-yellow-300">★</span>
-                <span className="font-semibold">
+                <span className="font-semibold text-white">
                   {movieDetail?.vote_average.toFixed(1)}
                 </span>
-                <span>/ 10</span>
+                <span className="text-white">/ 10</span>
                 <span className="text-gray-300">{`(${movieDetail?.vote_count} Vote) `}</span>
               </div>
               <div>
@@ -76,7 +76,7 @@ function MovieModalView({ movieId }: { movieId: MovieId }) {
                 {movieDetail?.genres.map((g) => (
                   <a
                     href={`#${g.name}`}
-                    onClick={onClose}
+                    onClick={handleOnCloseModal}
                     className="flex items-center justify-center border border-gray-400 py-1 px-2 sm:px-4 rounded-2xl cursor-pointer text-gray-300 text-[12px] sm:text-[16px]"
                     key={g.id}
                   >
@@ -87,7 +87,7 @@ function MovieModalView({ movieId }: { movieId: MovieId }) {
             </div>
 
             <div>
-              <div className="font-semibold text-[20px]">Overview</div>
+              <div className="font-semibold text-[20px] text-white">Overview</div>
               {movieDetail?.overview ? (
                 <div className="w-full text-gray-300 max-h-15 overflow-y-auto">
                   {movieDetail?.overview}
@@ -98,18 +98,18 @@ function MovieModalView({ movieId }: { movieId: MovieId }) {
             </div>
 
             <div className="flex gap-1 justify-between mt-3">
-              <button className="flex gap-1 border hover:border-red-500 bg-white text-black py-1 px-2 sm:py-3 sm:px-6 rounded-xl font-bold cursor-pointer group text-[10px] sm:text-[16px]">
+              <button className="flex gap-1 border hover:border-red-500 bg-white py-1 px-2 sm:py-3 sm:px-6 rounded-xl font-bold cursor-pointer group text-[10px] sm:text-[16px]">
                 <span className="group-hover:text-red-500">♥</span>
                 <span className="">Add to My List</span>
               </button>
               <div
                 className="flex gap-1.5 items-center justify-center hover:bg-gray-800 cursor-pointer text-[10px] sm:text-[16px]"
-                onClick={onClose}
+                onClick={handleOnCloseModal}
               >
                 <div className="flex text-end text-gray-300">
                   Click the background to close or
                 </div>
-                <span className="font-bold">CLICK HERE</span>
+                <span className="font-bold text-white">CLICK HERE</span>
               </div>
             </div>
           </div>

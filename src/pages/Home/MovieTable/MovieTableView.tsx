@@ -1,96 +1,79 @@
-import { type Result, type Genre } from "../../../types/service";
-import {
-  useReactTable,
-  getCoreRowModel,
-  flexRender,
-  type ColumnDef,
-} from '@tanstack/react-table';
-import HomeViewModel from "../HomeViewModel";
-import { useState, useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { getMovies } from "../../../services/Services";
-import { type MovieFetch } from "../../../types/service";
-
-const columns: ColumnDef<Result>[] = [
-  { accessorKey: 'title', header: 'ชื่อเรื่อง', size: 100},
-  { accessorKey: 'release_date', header: 'วันที่ฉาย', size:50 },
-  { accessorKey: 'vote_average', header: 'คะแนน', size:50 },
-  { accessorKey: 'popularity', header: 'ความนิยม', size:50, cell: ({ getValue }) => Math.round(Number(getValue())), },
-];
-
-function useFetchData(movie: MovieFetch, enabled = true) {
-  return useQuery({
-    queryKey: ["movies", movie],
-    queryFn: () => getMovies(movie),
-    enabled,
-  });}
+import { type Genre } from "../../../types/service";
+import { flexRender } from "@tanstack/react-table";
+import MovieTableViewModel from "./MovieTableViewModel";
 
 export default function MovieTableView() {
-
-  const { genreList, trendData, popularData, topRatedData } = HomeViewModel();
-
-  const [category, setCatagory] = useState("trending");
-  const [genreListID, setgenreListID] = useState<number>();
-
-  const genre = useFetchData({ category: "genre", genreId: genreListID! }, !!genreListID,);
-
-  const selectedData = useMemo(() => {
-    switch (category) {
-      case 'trending':
-        return trendData ?? [];
-      case 'popular':
-        return popularData ?? [];
-      case 'topRated':
-        return topRatedData ?? [];
-      default:
-        setgenreListID(Number(category))
-        return genre.data?.results ?? [];
-    }
-  }, [category, trendData, popularData, topRatedData, genre.data]);
-
-  const table = useReactTable({
-    data: selectedData,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-  });
+  const { genreList, setCatagory, table, category } = MovieTableViewModel();
 
   return (
-    <div className="flex flex-col mx-10 justify-center">
-      <div>
-        <select className="text-white" value={category} onChange={(e) => setCatagory(e.target.value)}>
-          <option className="text-black" value={"trending"}>
-            Trending
-          </option>
-          <option className="text-black" value={"popular"}>
-            Popular
-          </option>
-          <option className="text-black" value={"topRated"}>
-            Top Rated
-          </option>
+    <div className="flex flex-col mx-10 justify-center gap-5">
+      <div className="flex justify-between items-center">
+        <div className="flex gap-3 items-center">
+          <div className="text-[#A3A3A3] font-semibold text-[18px]">หมวด</div>
+          <select
+            className="border-[#262626] outline outline-neutral-700 border-r-10 rounded-xl bg-[#262626] py-2 px-4 font-semibold text-[18px]"
+            value={category}
+            onChange={(e) => setCatagory(e.target.value)}
+          >
+            <option className="" value={"trending"}>
+              Trending
+            </option>
+            <option className="" value={"popular"}>
+              Popular
+            </option>
+            <option className="" value={"topRated"}>
+              Top Rated
+            </option>
             {(genreList ?? []).map((g: Genre) => (
-              <option key={g.id} className="text-black" value={g.id}>
+              <option key={g.id} className="" value={g.id}>
                 {g.name}
               </option>
             ))}
-        </select>
+          </select>
+        </div>
+        <div className="text-[#A3A3A3] font-semibold text-[18px]">
+          คลิกหัวตารางเพื่อเรียงข้อมูล
+        </div>
       </div>
-      <table className={`w-${table.getTotalSize()}`}>
+      <table>
         <thead>
-          {table.getHeaderGroups().map((headergroup) =>  (
-            <tr key={headergroup.id}>
+          {table.getHeaderGroups().map((headergroup) => (
+            <tr key={headergroup.id} className="bg-[#232323]">
               {headergroup.headers.map((header) => (
-                <th key={header.id} className={`border border-blue-600 text-left p-3 w-${header.getSize()}`}>
-                  {flexRender(header.column.columnDef.header, header.getContext())}
+                <th
+                  key={header.id}
+                  className={`text-left p-4 text-[18px]`}
+                  style={{ width: `${header.getSize()}px` }}
+                >
+                  {flexRender(
+                    header.column.columnDef.header,
+                    header.getContext(),
+                  )}
+                  {header.column.getCanSort() && (
+                    <button onClick={header.column.getToggleSortingHandler()} className="text-[14px] ml-3 cursor-pointer">
+                      {header.column.getIsSorted() === "asc"
+                      ? "▼"
+                      : header.column.getIsSorted() === "desc"
+                        ? "▲"
+                        : "⇅"}
+                    </button>
+                  )}
                 </th>
               ))}
             </tr>
           ))}
         </thead>
+        <div className="indent-[-9999999px] leading-5">space</div>{" "}
+        {/* สร้างพื้นที่ว่าง */}
         <tbody>
           {table.getRowModel().rows.map((row) => (
-            <tr key={row.id}>
+            <tr key={row.id} className="hover:bg-[#1e1e1e]">
               {row.getVisibleCells().map((cell) => (
-                <td key={cell.id} className={`border border-amber-300 px-3 py-1 w-${cell.column.getSize()}`}>
+                <td
+                  key={cell.id}
+                  className={`border-b-3 border-b-[#262626] px-3 py-3`}
+                  style={{ width: `${cell.column.getSize()}px` }}
+                >
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}
                 </td>
               ))}
@@ -99,5 +82,5 @@ export default function MovieTableView() {
         </tbody>
       </table>
     </div>
-  )
+  );
 }

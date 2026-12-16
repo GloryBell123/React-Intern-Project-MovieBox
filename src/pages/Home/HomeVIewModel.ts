@@ -8,6 +8,7 @@ import {
   getGenreList,
 } from "../../services/Services.tsx";
 import { openMovie } from "../../store/reducers/ui/action.ts";
+import { openModal } from "../../store/reducers/openModal/action.ts";
 
 function useFetchData(movie: MovieFetch, enabled = true) {
   return useQuery({
@@ -21,6 +22,11 @@ function useFetchData(movie: MovieFetch, enabled = true) {
 export default function HomeViewModel(genreId?: number) {
   const dispatch = useDispatch<AppDispatch>();
   const viewMode = useSelector((state: RootState) => state.ui.viewMode);
+
+  const handleOnClickMovie = (id: number) => {
+  dispatch(openModal({ isOpen: true }));
+  dispatch(openMovie(id));
+  };
 
   const {
     data: genreList,
@@ -63,6 +69,7 @@ export default function HomeViewModel(genreId?: number) {
     isError: genre.isError,
     retry: genre.refetch,
 
+    handleOnClickMovie,
     selectMovie: (id: number) => dispatch(openMovie(id)),
     viewMode,
   };
