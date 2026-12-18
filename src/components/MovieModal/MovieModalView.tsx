@@ -1,5 +1,5 @@
 import MovieModalViewModel from "./MovieModalViewModel.ts";
-import { type MovieId } from "../../store/reducers/ui/type.ts";
+import { type MovieId } from "../../store/reducers/selectMovieID/type.ts";
 import { runtimeConvert, movieImage, trailerLink } from "../../utils/Utils.tsx";
 
 function MovieModalView({ movieId }: { movieId: MovieId }) {
@@ -13,6 +13,8 @@ function MovieModalView({ movieId }: { movieId: MovieId }) {
     modalRef,
     trailer,
     handleOnCloseModal,
+    isInMyList,
+    handleToggleMyList,
   } = MovieModalViewModel({ movieId });
 
   if (isPending)
@@ -39,7 +41,7 @@ function MovieModalView({ movieId }: { movieId: MovieId }) {
               className="aspect-video rounded-lg"
             />
           ) : (
-            <img src={movieImage(movieDetail?.backdrop_path)} />
+            <img src={movieImage(movieDetail?.backdrop_path)} className="w-full" />
           )}
           <div className="font-bold text-[30px] absolute bottom-0 text-white">
             {movieDetail?.title}
@@ -98,9 +100,11 @@ function MovieModalView({ movieId }: { movieId: MovieId }) {
             </div>
 
             <div className="flex gap-1 justify-between mt-3">
-              <button className="flex gap-1 border hover:border-red-500 bg-white py-1 px-2 sm:py-3 sm:px-6 rounded-xl font-bold cursor-pointer group text-[10px] sm:text-[16px]">
-                <span className="group-hover:text-red-500">♥</span>
-                <span className="">Add to My List</span>
+              <button 
+                onClick={handleToggleMyList}
+                className="flex gap-1 border hover:border-red-500 bg-white py-1 px-2 sm:py-3 sm:px-6 rounded-xl font-bold cursor-pointer group text-[10px] sm:text-[16px]">
+                <span className="group-hover:text-red-500">{isInMyList ? "♥" : "♡"}</span>
+                <span className="">{isInMyList ? "In My List" : "Add to My List"}</span>
               </button>
               <div
                 className="flex gap-1.5 items-center justify-center hover:bg-gray-800 cursor-pointer text-[10px] sm:text-[16px]"

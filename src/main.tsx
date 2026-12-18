@@ -4,9 +4,11 @@ import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import './index.css'
 import { Provider } from 'react-redux';
-import { store } from './store/index.ts';
+import { store, persistor } from './store/index.ts';
 import MainLayout from './components/MainLayout/MainLayout.tsx'; 
 import HomeView from './pages/Home/HomeView.tsx';
+import MyListView from './pages/MyList/MyListView.tsx';
+import { PersistGate } from 'redux-persist/integration/react';
 
 const queryClient = new QueryClient();
 
@@ -18,14 +20,21 @@ const router = createBrowserRouter([
         path: "/",                        // Default Page
         element: <HomeView />,
       },
+      {
+        path: "/MyList",                        // Default Page
+        element: <MyListView />,
+      },
+      
     ] }
 ]);
 
 createRoot(document.getElementById('root')!).render(
 
     <Provider store={store}>
-      <QueryClientProvider client={queryClient}>
-        <RouterProvider router={router} />
-      </QueryClientProvider>
+      <PersistGate loading={null} persistor={persistor}>
+        <QueryClientProvider client={queryClient}>
+          <RouterProvider router={router} />
+        </QueryClientProvider>
+      </PersistGate>
     </Provider>
 )

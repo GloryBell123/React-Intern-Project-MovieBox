@@ -1,5 +1,35 @@
-import { configureStore } from '@reduxjs/toolkit'
-import rootReducer from './rootReducer';
+import { configureStore } from "@reduxjs/toolkit";
+import rootReducer, { type RootState } from "./rootReducer";
+import storage from "redux-persist/es/storage";
+import {
+  persistStore,
+  persistReducer,
+  type PersistConfig,
+  FLUSH,
+  REHYDRATE,
+  PAUSE,
+  PERSIST,
+  PURGE,
+  REGISTER,
+} from "redux-persist";
 
-export const store = configureStore({ reducer: rootReducer });    // config มาจากทุกตัวที่รวมอยู่ใน rootReducer
+const persistConfig: PersistConfig<RootState> = {
+  key: "root",
+  storage,
+  whitelist: ["myListReducer"],
+};
+
+const persistedReducer = persistReducer<RootState>(persistConfig, rootReducer);
+
+export const store = configureStore({
+  reducer: persistedReducer,
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: {
+        ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
+      },
+    }),
+});
+
+export const persistor = persistStore(store);
 export type AppDispatch = typeof store.dispatch;

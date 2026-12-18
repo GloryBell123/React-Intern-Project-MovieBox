@@ -1,6 +1,6 @@
 import { checkResponse } from '../utils/Utils.tsx';
 import { type data, type genreList, type MovieFetch, type MovieDetail } from '../types/service.ts';
-import { type MovieId } from '../store/reducers/ui/type.ts';
+import { type MovieId } from '../store/reducers/selectMovieID/type.ts';
 
 const token = import.meta.env.VITE_TMDB_TOKEN;
 

@@ -10,5 +10,5 @@ export default function NavbarViewModel() {
   const dispatch = useDispatch<AppDispatch>();                           // dispatch เรียกใช้ฟังก์ชัน
   const switchView = (mode: ViewMode) => dispatch(setViewMode(mode));   // ส่ง mode ไปฟังก์ชัน setViewMode ใน action
 
-  return { viewMode, switchView };
+  return { viewMode, switchView, };
 }

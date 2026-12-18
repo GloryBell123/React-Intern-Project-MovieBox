@@ -6,7 +6,7 @@ import { type RootState } from "../../store/rootReducer";
 
 export default function MainLayout() {  
     
-    const selectedMovieId = useSelector((state: RootState) => state.ui.selectedMovieId)
+    const selectedMovieId = useSelector((state: RootState) => state.selectReducer.selectedMovieId)
     const isOpenModal = useSelector((state: RootState) => state.modalReducer.isOpen)
 
   return (

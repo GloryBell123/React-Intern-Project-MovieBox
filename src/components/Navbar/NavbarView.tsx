@@ -1,9 +1,12 @@
 import NavbarViewModel from "./NavbarViewModel";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import type { ViewMode } from "../../store/reducers/ui/type";
 
 const NavbarView = () => {
   const { viewMode, switchView } = NavbarViewModel();
+  const { pathname } = useLocation();
+  const isHomePage = pathname === "/";
+
   return (
     <div className="flex flex-row justify-between items-center bg-[#0b0b0b]">
       {/* Left Side */}
@@ -22,39 +25,48 @@ const NavbarView = () => {
         >
           Homepage
         </Link>
-        <div className="text-[#a3a3a3] text-[14px] sm:text-[20px]">My List</div>
+        <Link
+          to="/MyList"
+          className="text-[#a3a3a3] text-[14px] sm:text-[20px]"
+        >
+          My List
+        </Link>
       </div>
 
       {/* Right Side */}
-      {/* small screen */}
-      <div className="md:hidden flex p-2 md:p-4 gap-2 md:gap-5">
-        <select
-          value={viewMode}
-          onChange={(e) => switchView(e.target.value as ViewMode)}
-          className="border-2 border-blue-700 focus:border-red-500 focus:outline-none bg-white px-2.5 py-1 rounded text-black text-[12px] sm:text-[18px] cursor-pointer"
-        >
-          <option value="card"> Card View </option>
-          <option value="table"> Table View </option>
-        </select>
-      </div>
+      {isHomePage && (
+        <div>
+          {/* small screen */}
+          <div className="md:hidden flex p-2 md:p-4 gap-2 md:gap-5">
+            <select
+              value={viewMode}
+              onChange={(e) => switchView(e.target.value as ViewMode)}
+              className="border-2 border-blue-700 focus:border-red-500 focus:outline-none bg-white px-2.5 py-1 rounded text-black text-[12px] sm:text-[18px] cursor-pointer"
+            >
+              <option value="card"> Card View </option>
+              <option value="table"> Table View </option>
+            </select>
+          </div>
 
-      {/* medium screen +  */}
-      <div className="hidden md:flex p-4 gap-2">
-        <button
-          className={` rounded-xl hover:bg-amber-100  bg-white py-1 p-2 text-black text-[12px] sm:text-[18px] ${viewMode === "card" ? "border-4 border-red-500" : ""}`}
-          type="button"
-          onClick={() => switchView("card")}
-        >
-          Card View
-        </button>
-        <button
-          className={` rounded-xl hover:bg-amber-100  bg-white py-1 p-2 text-black text-[12px] sm:text-[18px] ${viewMode === "table" ? "border-4 border-red-500" : ""}`}
-          type="button"
-          onClick={() => switchView("table")}
-        >
-          Table View
-        </button>
-      </div>
+          {/* medium screen +  */}
+          <div className="hidden md:flex p-4 gap-2">
+            <button
+              className={` rounded-xl hover:bg-amber-100  bg-white py-1 p-2 text-black text-[12px] sm:text-[18px] ${viewMode === "card" ? "border-4 border-red-500" : ""}`}
+              type="button"
+              onClick={() => switchView("card")}
+            >
+              Card View
+            </button>
+            <button
+              className={` rounded-xl hover:bg-amber-100  bg-white py-1 p-2 text-black text-[12px] sm:text-[18px] ${viewMode === "table" ? "border-4 border-red-500" : ""}`}
+              type="button"
+              onClick={() => switchView("table")}
+            >
+              Table View
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

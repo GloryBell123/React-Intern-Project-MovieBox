@@ -2,43 +2,89 @@ import { type Result } from "../../../types/service";
 import {
   useReactTable,
   getCoreRowModel,
-  type ColumnDef,
   getSortedRowModel,
+  getPaginationRowModel,
+  type ColumnDef,
+  type PaginationState,
 } from "@tanstack/react-table";
 import HomeViewModel from "../HomeViewModel";
 import { useState, useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { getMovies } from "../../../services/Services";
-import { type MovieFetch } from "../../../types/service";
 import { movieImage } from "../../../utils/Utils";
-
-function useFetchData(movie: MovieFetch, enabled = true) {
-  return useQuery({
-    queryKey: ["movies", movie],
-    queryFn: () => getMovies(movie),
-    enabled,
-  });
-}
+import { useFetchData } from "../../../hooks/useFectchMovie";
 
 export default function MovieTableViewModel() {
-  const { genreList, trendData, popularData, topRatedData, handleOnClickMovie } =
-    HomeViewModel();
+  const [category, setCatagory] = useState("trending");
+  const [genreListID, setgenreListID] = useState<number>();
+  const [pagination, setPagination] = useState<PaginationState>({
+    pageIndex: 0,
+    pageSize: 20,
+  });
+
+  const handleCategoryChange = (category: string) => {
+    setCatagory(category);
+    setPagination((p) => ({ ...p, pageIndex: 0 }));
+
+    if (["trending", "popular", "topRated"].includes(category)) {
+      setgenreListID(undefined);
+    } else {
+      setgenreListID(Number(category));
+    }
+  };
+
+  const page =
+    Math.floor(
+      (pagination.pageIndex * pagination.pageSize) / pagination.pageSize,
+    ) + 1;
+
+  const { topRated, popular, trending, genre, genreList } = useFetchData(
+    genreListID,
+    page,
+  );
+
+  const { handleOnClickMovie } = HomeViewModel();
+
+  const selectedData = useMemo(() => {
+    switch (category) {
+      case "trending":
+        return trending.data?.results ?? [];
+      case "popular":
+        return popular.data?.results ?? [];
+      case "topRated":
+        return topRated.data?.results ?? [];
+      default:
+        return genre.data?.results ?? [];
+    }
+  }, [category, trending.data, popular.data, topRated.data, genre.data]);
+
+  const totalResult = useMemo(() => {
+    switch (category) {
+      case "trending":
+        return trending.data?.total_results ?? 0;
+      case "popular":
+        return popular.data?.total_results ?? 0;
+      case "topRated":
+        return topRated.data?.total_results ?? 0;
+      default:
+        return genre.data?.total_results ?? 0;
+    }
+  }, [category, trending.data, popular.data, topRated.data, genre.data]);
 
   const columns: ColumnDef<Result>[] = [
     {
       accessorKey: "backdrop_path",
       header: "โปสเตอร์",
-      size: 150,
       cell: ({ getValue }) => (
-        <img src={movieImage(getValue())} className="w-full h-20"/>
+        <img
+          src={movieImage(getValue())}
+          className="w-30 h-10 md:w-50 md:h-20"
+        />
       ),
     },
     {
       accessorKey: "title",
       header: "ชื่อเรื่อง",
-      size: 500,
       cell: ({ getValue }) => (
-        <div className="text-[20px] font-semibold text-[#bdbdbd]">
+        <div className="text-[16px] md:text-[20px] font-semibold text-[#bdbdbd] w-40 xl:w-120">
           {String(getValue())}
         </div>
       ),
@@ -46,9 +92,8 @@ export default function MovieTableViewModel() {
     {
       accessorKey: "release_date",
       header: "วันที่ฉาย",
-      size: 100,
       cell: ({ getValue }) => (
-        <div className="font-semibold text-[#A3A3A3] text-[18px]">
+        <div className="font-semibold text-[#A3A3A3] text-[16px] md:text-[18px] w-20 xl:w-40">
           {new Date(getValue<Date>()).toLocaleDateString("th-TH", {
             month: "short",
             day: "numeric",
@@ -60,20 +105,22 @@ export default function MovieTableViewModel() {
     {
       accessorKey: "vote_average",
       header: "คะแนน",
-      size: 100,
       cell: ({ getValue }) => (
         <div>
-          <span className="text-yellow-300 text-[18px] font-semibold">★</span>{" "}
-          <span className="font-semibold">{Number(getValue()).toFixed(1)}</span>
+          <span className="text-yellow-300 text-[16px] md:text-[18px] font-semibold w-15 xl:w-25">
+            ★
+          </span>{" "}
+          <span className="font-semibold text-[16px] md:text-[18px]">
+            {Number(getValue()).toFixed(1)}
+          </span>
         </div>
       ),
     },
     {
       accessorKey: "popularity",
       header: "ความนิยม",
-      size: 100,
       cell: ({ getValue }) => (
-        <span className="font-semibold text-[#A3A3A3] text[-18px]">
+        <span className="font-semibold text-[#A3A3A3] text-[16px] md:text-[18px] w-15 xl:w-25">
           {Math.round(Number(getValue()))}
         </span>
       ),
@@ -81,11 +128,10 @@ export default function MovieTableViewModel() {
     {
       accessorKey: "Detail",
       header: "",
-      size: 100,
       enableSorting: false,
       cell: (cell) => (
         <button
-          className="flex justify-center items-center text-center text-[#A3A3A3] cursor-pointer font-medium min-h-20"
+          className="flex justify-center items-center text-center  text-[16px] md:text-[18px] text-[#A3A3A3] cursor-pointer font-medium min-h-20 w-20 xl:w-40"
           onClick={() => {
             handleOnClickMovie(cell.row.original.id);
           }}
@@ -94,39 +140,29 @@ export default function MovieTableViewModel() {
     },
   ];
 
-  const [category, setCatagory] = useState("trending");
-  const [genreListID, setgenreListID] = useState<number>();
-
-  const genre = useFetchData(
-    { category: "genre", genreId: genreListID! },
-    !!genreListID,
-  );
-
-  const selectedData = useMemo(() => {
-    switch (category) {
-      case "trending":
-        return trendData ?? [];
-      case "popular":
-        return popularData ?? [];
-      case "topRated":
-        return topRatedData ?? [];
-      default:
-        setgenreListID(Number(category));
-        return genre.data?.results ?? [];
-    }
-  }, [category, trendData, popularData, topRatedData, genre.data]);
-
   const table = useReactTable({
     data: selectedData,
     columns,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
+    manualPagination: true,
+    rowCount: totalResult,
+    state: { pagination },
+    onPaginationChange: setPagination,
   });
 
   return {
-    genreList,
-    setCatagory,
+    genreList: genreList.data?.genres ?? [],
+    handleCategoryChange,
     table,
     category,
+    pagination,
+    setPagination,
+    totalResult,
+    isTopRatedPending: topRated.isPending,
+    isPopularPending: popular.isPending,
+    isTrendPending: trending.isPending,
+    isGenrePending: genre.isPending,
   };
 }

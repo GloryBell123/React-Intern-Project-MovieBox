@@ -1,68 +1,47 @@
-import { useQuery } from "@tanstack/react-query";
 import { useDispatch, useSelector } from "react-redux";
 import { type RootState } from "../../store/rootReducer.ts";
 import { type AppDispatch } from "../../store/index.ts";
-import { type MovieFetch } from "../../types/service.ts";
-import {
-  getMovies,
-  getGenreList,
-} from "../../services/Services.tsx";
-import { openMovie } from "../../store/reducers/ui/action.ts";
 import { openModal } from "../../store/reducers/openModal/action.ts";
+import { selectMovie } from "../../store/reducers/selectMovieID/action.ts";
+import { useFetchData } from "../../hooks/useFectchMovie.ts";
 
-function useFetchData(movie: MovieFetch, enabled = true) {
-  return useQuery({
-    // return useQuery ได้ data, isPending, isError, refetch
-    queryKey: ["movies", movie],
-    queryFn: () => getMovies(movie),
-    enabled,
-  });
-}
-
-export default function HomeViewModel(genreId?: number) {
+export default function HomeViewModel(genreId?: number, page?: number) {
   const dispatch = useDispatch<AppDispatch>();
   const viewMode = useSelector((state: RootState) => state.ui.viewMode);
 
   const handleOnClickMovie = (id: number) => {
-  dispatch(openModal({ isOpen: true }));
-  dispatch(openMovie(id));
+    dispatch(openModal({ isOpen: true }));
+    dispatch(selectMovie(id));
   };
 
-  const {
-    data: genreList,
-    isPending: isGenrePending,
-    isError: isGenreError,
-    refetch: genreRefetch,
-  } = useQuery({
-    queryKey: ["genresList"],
-    queryFn: getGenreList,
-  });
-
-  const topRated = useFetchData({ category: "top_rated" });
-  const popular = useFetchData({ category: "popular" });
-  const trending = useFetchData({ category: "trending" });
-  const genre = useFetchData({ category: "genre", genreId: genreId! }, !!genreId,);
+  const { topRated, popular, trending, genre, genreList } = useFetchData(
+    genreId,
+    page,
+  );
 
   return {
     topRatedData: topRated.data?.results ?? [],
+    topRatedTotal: topRated.data?.total_results ?? 0,
     isTopRatedPending: topRated.isPending,
     isTopRatedError: topRated.isError,
     retryTopRated: topRated.refetch,
 
     popularData: popular.data?.results ?? [],
+    popularTotal: popular.data?.total_results ?? 0,
     isPopularPending: popular.isPending,
     isPopularError: popular.isError,
     retryPopular: popular.refetch,
 
     trendData: trending.data?.results ?? [],
+    trendTotal: trending.data?.total_results ?? 0,
     isTrendPending: trending.isPending,
     isTrendError: trending.isError,
     retryTrend: trending.refetch,
 
-    genreList: genreList?.genres ?? [],
-    isGenrePending,
-    isGenreError,
-    retryGenre: genreRefetch,
+    genreList: genreList.data?.genres ?? [],
+    isGenrePending: genreList.isPending,
+    isGenreError: genreList.isError,
+    retryGenre: genreList.refetch,
 
     movies: genre.data?.results ?? [],
     isPending: genre.isPending,
@@ -70,7 +49,7 @@ export default function HomeViewModel(genreId?: number) {
     retry: genre.refetch,
 
     handleOnClickMovie,
-    selectMovie: (id: number) => dispatch(openMovie(id)),
+    selectMovie: (id: number) => dispatch(selectMovie(id)),
     viewMode,
   };
 }
