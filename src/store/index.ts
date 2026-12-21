@@ -16,7 +16,7 @@ import {
 const persistConfig: PersistConfig<RootState> = {
   key: "root",
   storage,
-  whitelist: ["myListReducer"],
+  whitelist: ["myListReducer", "customMoviesReducer"],
 };
 
 const persistedReducer = persistReducer<RootState>(persistConfig, rootReducer);

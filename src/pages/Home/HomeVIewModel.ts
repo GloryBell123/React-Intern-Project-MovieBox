@@ -9,7 +9,7 @@ export default function HomeViewModel(genreId?: number, page?: number) {
   const dispatch = useDispatch<AppDispatch>();
   const viewMode = useSelector((state: RootState) => state.ui.viewMode);
 
-  const handleOnClickMovie = (id: number) => {
+  const handleOnClickMovie = (id: number | string) => {
     dispatch(openModal({ isOpen: true }));
     dispatch(selectMovie(id));
   };

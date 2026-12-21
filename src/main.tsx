@@ -5,10 +5,11 @@ import { RouterProvider } from "react-router/dom";
 import './index.css'
 import { Provider } from 'react-redux';
 import { store, persistor } from './store/index.ts';
+import { PersistGate } from 'redux-persist/integration/react';
 import MainLayout from './components/MainLayout/MainLayout.tsx'; 
 import HomeView from './pages/Home/HomeView.tsx';
 import MyListView from './pages/MyList/MyListView.tsx';
-import { PersistGate } from 'redux-persist/integration/react';
+import { AddMovieView } from './pages/AddMovie/AddMovieView.tsx';
 
 const queryClient = new QueryClient();
 
@@ -24,6 +25,10 @@ const router = createBrowserRouter([
         path: "/MyList",                        // Default Page
         element: <MyListView />,
       },
+      {
+        path: "/addMovie",
+        element: <AddMovieView />
+      }
       
     ] }
 ]);

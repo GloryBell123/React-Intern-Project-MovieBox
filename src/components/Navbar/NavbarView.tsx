@@ -31,6 +31,11 @@ const NavbarView = () => {
         >
           My List
         </Link>
+        <Link to="/addMovie"
+              className="text-[#a3a3a3] text-[14px] sm:text-[20px]"
+        >
+          + เพิ่มหนัง
+        </Link>
       </div>
 
       {/* Right Side */}

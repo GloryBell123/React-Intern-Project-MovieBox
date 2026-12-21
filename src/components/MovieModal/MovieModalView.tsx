@@ -14,8 +14,18 @@ function MovieModalView({ movieId }: { movieId: MovieId }) {
     trailer,
     handleOnCloseModal,
     isInMyList,
+    IsInCustomList,
     handleToggleMyList,
+    handleDeleteCustomList,
   } = MovieModalViewModel({ movieId });
+
+  console.log(movieDetail);
+  const image =
+    typeof movieDetail === "object" && "backdrop_path" in movieDetail
+      ? movieImage(movieDetail.backdrop_path)
+      : typeof movieDetail === "string"
+        ? undefined
+        : movieDetail?.image;
 
   if (isPending)
     return (
@@ -37,14 +47,14 @@ function MovieModalView({ movieId }: { movieId: MovieId }) {
         <div className="flex bg-black rounded-xl p-4 relative">
           {trailer ? (
             <iframe
-              src= {trailerLink(trailer.key)}
+              src={trailerLink(trailer.key)}
               className="aspect-video rounded-lg"
             />
           ) : (
-            <img src={movieImage(movieDetail?.backdrop_path)} className="w-full" />
+            <img src={image} className="w-full" />
           )}
           <div className="font-bold text-[30px] absolute bottom-0 text-white">
-            {movieDetail?.title}
+            {typeof movieDetail === "string" ? undefined : movieDetail?.title}
           </div>
           <button
             onClick={handleOnCloseModal}
@@ -60,39 +70,52 @@ function MovieModalView({ movieId }: { movieId: MovieId }) {
               <div className="flex gap-1">
                 <span className="text-yellow-300">★</span>
                 <span className="font-semibold text-white">
-                  {movieDetail?.vote_average.toFixed(1)}
+                  {typeof movieDetail === "string"
+                    ? undefined
+                    : movieDetail?.vote_average?.toFixed(1)}
                 </span>
                 <span className="text-white">/ 10</span>
-                <span className="text-gray-300">{`(${movieDetail?.vote_count} Vote) `}</span>
+                <span className="text-gray-300">
+                  {typeof movieDetail === "object" &&
+                  "vote_count" in movieDetail
+                    ? `(${movieDetail.vote_count} Vote) `
+                    : ""}
+                </span>
               </div>
               <div>
-                {movieDetail?.release_date && (
-                  <div className="flex gap-1 text-gray-300">
-                    <span>{movieDetail?.release_date.slice(0, 4)}</span>
-                    <span>•</span>
-                    <span>{runtimeConvert(movieDetail.runtime)}</span>
-                  </div>
-                )}
+                {typeof movieDetail === "object" &&
+                  "release_date" in movieDetail &&
+                  movieDetail.release_date && (
+                    <div className="flex gap-1 text-gray-300">
+                      <span>{movieDetail.release_date.slice(0, 4)}</span>
+                      <span>•</span>
+                      <span>{runtimeConvert(movieDetail.runtime)}</span>
+                    </div>
+                  )}
               </div>
               <span className="flex flex-wrap gap-2 text-center items-center">
-                {movieDetail?.genres.map((g) => (
-                  <a
-                    href={`#${g.name}`}
-                    onClick={handleOnCloseModal}
-                    className="flex items-center justify-center border border-gray-400 py-1 px-2 sm:px-4 rounded-2xl cursor-pointer text-gray-300 text-[12px] sm:text-[16px]"
-                    key={g.id}
-                  >
-                    {g.name}
-                  </a>
-                ))}
+                {typeof movieDetail === "object" &&
+                  "genres" in movieDetail &&
+                  movieDetail.genres?.map((g) => (
+                    <a
+                      href={`#${g.name}`}
+                      onClick={handleOnCloseModal}
+                      className="flex items-center justify-center border border-gray-400 py-1 px-2 sm:px-4 rounded-2xl cursor-pointer text-gray-300 text-[12px] sm:text-[16px]"
+                      key={g.id}
+                    >
+                      {g.name}
+                    </a>
+                  ))}
               </span>
             </div>
 
             <div>
-              <div className="font-semibold text-[20px] text-white">Overview</div>
-              {movieDetail?.overview ? (
+              <div className="font-semibold text-[20px] text-white">
+                Overview
+              </div>
+              {typeof movieDetail !== "string" && movieDetail?.overview ? (
                 <div className="w-full text-gray-300 max-h-15 overflow-y-auto">
-                  {movieDetail?.overview}
+                  {movieDetail.overview}
                 </div>
               ) : (
                 <div className="w-full text-gray-300">No Overview to show</div>
@@ -100,12 +123,33 @@ function MovieModalView({ movieId }: { movieId: MovieId }) {
             </div>
 
             <div className="flex gap-1 justify-between mt-3">
-              <button 
-                onClick={handleToggleMyList}
-                className="flex gap-1 border hover:border-red-500 bg-white py-1 px-2 sm:py-3 sm:px-6 rounded-xl font-bold cursor-pointer group text-[10px] sm:text-[16px]">
-                <span className="group-hover:text-red-500">{isInMyList ? "♥" : "♡"}</span>
-                <span className="">{isInMyList ? "In My List" : "Add to My List"}</span>
-              </button>
+              {IsInCustomList ? (
+                <div className="flex flex-row gap-2">
+                  <button
+                    onClick={handleDeleteCustomList}
+                    className="flex gap-1 border hover:border-red-500 bg-white py-1 px-2 sm:py-3 sm:px-3 rounded-xl font-bold cursor-pointer group text-[10px] sm:text-[16px]"
+                  >
+                    <span>Delete Custom List</span>
+                  </button>
+                  {/* handleEditCustomList */}
+                   <button
+                    className="flex gap-1 border hover:border-red-500 bg-white py-1 px-2 sm:py-3 sm:px-3 rounded-xl font-bold cursor-pointer group text-[10px] sm:text-[16px]"
+                  >
+                    <span>Edit Movie</span>
+                  </button>
+                </div>
+              ) : (
+                <button
+                  onClick={handleToggleMyList}
+                  className="flex gap-1 border hover:border-red-500 bg-white py-1 px-2 sm:py-3 sm:px-6 rounded-xl font-bold cursor-pointer group text-[10px] sm:text-[16px]"
+                >
+                  <span className="group-hover:text-red-500">
+                    {isInMyList ? "♥" : "♡"}
+                  </span>
+                  <span>{isInMyList ? "In My List" : "Add to My List"}</span>
+                </button>
+              )}
+
               <div
                 className="flex gap-1.5 items-center justify-center hover:bg-gray-800 cursor-pointer text-[10px] sm:text-[16px]"
                 onClick={handleOnCloseModal}

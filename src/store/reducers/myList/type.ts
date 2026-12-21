@@ -9,7 +9,6 @@ export type MyListItem = {
   rating: number;
   overview: string;
   isCustom: boolean;
-
 };
 
 export type MyListState = { items: MyListItem[] };

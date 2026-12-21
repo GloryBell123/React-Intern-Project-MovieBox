@@ -8,7 +8,7 @@ export default function myListReducer(state: MyListState = initialState, action:
     case TOGGLE_MY_LIST: {
       const movie = (action as MyListAction).payload;
       if (!movie) return state;
-      const exists = state.items.some((item) => item.id === movie.id);
+      const exists = state.items.some((item) => item.id == movie.id);
       return {
         ...state,
         items: exists
