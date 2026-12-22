@@ -17,6 +17,7 @@ function MovieModalView({ movieId }: { movieId: MovieId }) {
     IsInCustomList,
     handleToggleMyList,
     handleDeleteCustomList,
+    handleEditCustomList,
   } = MovieModalViewModel({ movieId });
 
   console.log(movieDetail);
@@ -126,16 +127,16 @@ function MovieModalView({ movieId }: { movieId: MovieId }) {
               {IsInCustomList ? (
                 <div className="flex flex-row gap-2">
                   <button
+                    onClick={handleEditCustomList}
+                    className="flex gap-1 border hover:border-red-500 bg-white py-1 px-2 sm:py-3 sm:px-3 rounded-xl font-bold cursor-pointer group text-[10px] sm:text-[16px]"
+                  >
+                    <span>Edit Movie</span>
+                  </button>
+                  <button
                     onClick={handleDeleteCustomList}
                     className="flex gap-1 border hover:border-red-500 bg-white py-1 px-2 sm:py-3 sm:px-3 rounded-xl font-bold cursor-pointer group text-[10px] sm:text-[16px]"
                   >
                     <span>Delete Custom List</span>
-                  </button>
-                  {/* handleEditCustomList */}
-                   <button
-                    className="flex gap-1 border hover:border-red-500 bg-white py-1 px-2 sm:py-3 sm:px-3 rounded-xl font-bold cursor-pointer group text-[10px] sm:text-[16px]"
-                  >
-                    <span>Edit Movie</span>
                   </button>
                 </div>
               ) : (

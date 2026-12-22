@@ -1,15 +1,5 @@
-import { type Result } from "../../../../types/service";
-import { type selectAction } from "../../../../store/reducers/selectMovieID/type";
 import { movieImage } from "../../../../utils/Utils";
-
-type MovieRowProps = {
-  isPending: boolean;
-  isError: boolean;
-  data: Result[];
-  retry: () => Promise<unknown>;
-  selectMovie: (id: number) => selectAction;
-  handleOnClickMovie: (id: number) => void;
-};
+import { type MovieRowProps } from "../../../../types/MovieCardView";
 
 export default function MovieCardView({
   isPending,

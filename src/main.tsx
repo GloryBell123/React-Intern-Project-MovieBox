@@ -10,6 +10,7 @@ import MainLayout from './components/MainLayout/MainLayout.tsx';
 import HomeView from './pages/Home/HomeView.tsx';
 import MyListView from './pages/MyList/MyListView.tsx';
 import { AddMovieView } from './pages/AddMovie/AddMovieView.tsx';
+import { EditMovieView } from './pages/EditMovie/EditMovieView.tsx';
 
 const queryClient = new QueryClient();
 
@@ -28,7 +29,12 @@ const router = createBrowserRouter([
       {
         path: "/addMovie",
         element: <AddMovieView />
+      },
+      {
+        path: "/edit-movie/:id",
+        element: <EditMovieView />,
       }
+      
       
     ] }
 ]);

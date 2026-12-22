@@ -11,9 +11,11 @@ import { deleteCustomMovie } from "../../store/reducers/customMovie/action.ts";
 import { type MyListItem } from "../../store/reducers/myList/type.ts";
 import type { MovieDetail } from "../../types/service.ts";
 import type { CustomMovie } from "../../store/reducers/customMovie/type.ts";
+import { useNavigate } from "react-router";
 
 export default function MovieModalViewModel({ movieId }: { movieId: MovieId }) {
   const dispatch = useDispatch<AppDispatch>();
+  const navigate = useNavigate();
 
   const modalRef = useRef(null);
   const clickBackground = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -29,10 +31,13 @@ export default function MovieModalViewModel({ movieId }: { movieId: MovieId }) {
 
   const isFetchableId = typeof movieId === "number" && Number.isFinite(movieId);
 
-  const customItems = useSelector((state: RootState) => state.customMoviesReducer.items);
+  const customItems = useSelector(
+    (state: RootState) => state.customMoviesReducer.items,
+  );
   const customMovie =
     typeof movieId === "string"
-      ? customItems.find((movie) => String(movie.id) === movieId) : ""
+      ? customItems.find((movie) => String(movie.id) === movieId)
+      : "";
 
   const {
     data: movieDetail,
@@ -41,22 +46,26 @@ export default function MovieModalViewModel({ movieId }: { movieId: MovieId }) {
     refetch,
   } = useQuery({
     queryKey: ["movieDetail", movieId],
-    queryFn: async() => {
-      if (movieId && typeof movieId === "string" && movieId.includes("custom")) {
-        console.log(customItems)
-        console.log(movieId)
-        return customMovie
+    queryFn: async () => {
+      if (
+        movieId &&
+        typeof movieId === "string" &&
+        movieId.includes("custom")
+      ) {
+        console.log(customItems);
+        console.log(movieId);
+        return customMovie;
+      } else if (isFetchableId) {
+        return (await getMovieDetail(movieId!)) as MovieDetail;
       }
-      else if (isFetchableId) {
-        return await getMovieDetail(movieId!) as MovieDetail
-      }
-    
     },
-    enabled: !!movieId
+    enabled: !!movieId,
   });
 
   const trailer =
-    typeof movieDetail === "object" && movieDetail !== null && "videos" in movieDetail
+    typeof movieDetail === "object" &&
+    movieDetail !== null &&
+    "videos" in movieDetail
       ? (movieDetail as MovieDetail).videos?.results?.find(
           (v) => v.type === "Trailer" && v.site === "YouTube",
         )
@@ -66,14 +75,24 @@ export default function MovieModalViewModel({ movieId }: { movieId: MovieId }) {
     dispatch(closeModal());
   };
 
-  const myListItems = useSelector((state: RootState) => state.myListReducer.items);
-  const isInMyList = movieDetail ? myListItems.some((movie) => movie.id === movieDetail.id) : false;
-  const IsInCustomList = movieDetail ? customItems.some((movie) => movie.id === movieDetail.id) : false
+  const myListItems = useSelector(
+    (state: RootState) => state.myListReducer.items,
+  );
+  const isInMyList = movieDetail
+    ? myListItems.some((movie) => movie.id === movieDetail.id)
+    : false;
+  const IsInCustomList = movieDetail
+    ? customItems.some((movie) => movie.id === movieDetail.id)
+    : false;
 
   const handleToggleMyList = () => {
     if (!movieDetail) return;
-    const isCustomImage = typeof (movieDetail as CustomMovie).image === "string";
-    const image = isCustomImage ? (movieDetail as CustomMovie).image : (movieDetail as MovieDetail).poster_path ?? (movieDetail as MovieDetail).backdrop_path
+    const isCustomImage =
+      typeof (movieDetail as CustomMovie).image === "string";
+    const image = isCustomImage
+      ? (movieDetail as CustomMovie).image
+      : ((movieDetail as MovieDetail).poster_path ??
+        (movieDetail as MovieDetail).backdrop_path);
     const payload: MyListItem = {
       id: movieDetail.id,
       title: movieDetail.title,
@@ -89,9 +108,23 @@ export default function MovieModalViewModel({ movieId }: { movieId: MovieId }) {
 
   const handleDeleteCustomList = () => {
     if (!movieDetail) return;
+    const confirmed = window.confirm(
+      `ต้องการลบ ${movieDetail.title} ใช่ไหม?`,
+    );
+    if (!confirmed) return;
     dispatch(deleteCustomMovie(String(movieDetail.id)));
-    handleOnCloseModal()
-  }
+    handleOnCloseModal();
+  };
+
+  const handleEditCustomList = () => {
+    if (!movieDetail) return;
+    const confirmed = window.confirm(
+      `ต้องการแก้ไข ${movieDetail.title} ใช่ไหม?`,
+    );
+    if (!confirmed) return;
+    handleOnCloseModal();
+    navigate(`/edit-movie/${movieDetail.id}`);
+  };
 
   return {
     movieDetail,
@@ -107,5 +140,6 @@ export default function MovieModalViewModel({ movieId }: { movieId: MovieId }) {
     IsInCustomList,
     handleToggleMyList,
     handleDeleteCustomList,
+    handleEditCustomList,
   };
 }

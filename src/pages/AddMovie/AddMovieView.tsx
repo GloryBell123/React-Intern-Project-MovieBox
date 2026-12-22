@@ -1,7 +1,8 @@
 import { AddMovieViewModel } from './AddMovieViewModel';
+import { type MovieFormProps } from '../../types/AddMovieViewModel';
 
-export function AddMovieView() {
-  const { register, errors, isSubmitting, onSubmit } = AddMovieViewModel();
+export function AddMovieView({ editing }: MovieFormProps) {
+  const { register, errors, isSubmitting, onSubmit } = AddMovieViewModel({ editing });
 
   return (
     <form onSubmit={onSubmit} className="mx-auto flex max-w-lg flex-col gap-4 p-6 text-white">
