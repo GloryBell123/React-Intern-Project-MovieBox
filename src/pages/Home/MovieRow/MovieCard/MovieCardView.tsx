@@ -11,11 +11,6 @@ export default function MovieCardView({
   if (isPending) return <div>Loading...</div>;
   if (isError) return <button onClick={() => retry()}>Retry</button>;
 
-  // Load more for next page
-  // Load more for next page
-  // Load more for next page
-  // Load more for next page
-
   return (
     <div className="flex flex-row w-full max-w-full gap-5 overflow-x-auto p-3 bg-[#2d2d2d]">
       {" "}

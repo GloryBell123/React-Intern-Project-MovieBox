@@ -6,6 +6,8 @@ const NavbarView = () => {
   const { viewMode, switchView } = NavbarViewModel();
   const { pathname } = useLocation();
   const isHomePage = pathname === "/";
+  const isMyList = pathname === "/MyList";
+  const isAddMovie = pathname === "/addMovie"
 
   return (
     <div className="flex flex-row justify-between items-center bg-[#0b0b0b]">
@@ -14,25 +16,25 @@ const NavbarView = () => {
         <Link
           to="/"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className=" text-[#e3262f] font-bold text-[16px] sm:text-[26px] md:text-[32px]"
+          className={`text-[#e3262f] font-bold text-[16px] sm:text-[26px] md:text-[32px] `}
         >
           MOVIEBOX
         </Link>
         <Link
           to="/"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="text-[#a3a3a3] text-[14px] sm:text-[20px]"
+          className={`text-[#a3a3a3] text-[14px] sm:text-[20px] ${isHomePage ? "text-white" : ""}`}
         >
           Homepage
         </Link>
         <Link
           to="/MyList"
-          className="text-[#a3a3a3] text-[14px] sm:text-[20px]"
+          className={`text-[#a3a3a3] text-[14px] sm:text-[20px] ${isMyList ? "text-white" : ""}`}
         >
           My List
         </Link>
         <Link to="/addMovie"
-              className="text-[#a3a3a3] text-[14px] sm:text-[20px]"
+              className={`text-[#a3a3a3] text-[14px] sm:text-[20px] ${isAddMovie ? "text-white" : ""}`}
         >
           + เพิ่มหนัง
         </Link>
