@@ -8,4 +8,6 @@ export type MovieRowProps = {
   retry: () => Promise<unknown>;
   selectMovie: (id: number) => selectAction;
   handleOnClickMovie: (id: number) => void;
+  handleOnClickNextPage: (tagName: string) => void;
+  tagName: string;
 };

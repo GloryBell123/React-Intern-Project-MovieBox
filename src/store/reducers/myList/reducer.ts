@@ -1,9 +1,12 @@
-import { TOGGLE_MY_LIST, type MyListAction, type MyListState } from './type';
-import { type Action } from 'redux';
+import { TOGGLE_MY_LIST, type MyListAction, type MyListState } from "./type";
+import { type Action } from "redux";
 
 const initialState: MyListState = { items: [] };
 
-export default function myListReducer(state: MyListState = initialState, action: MyListAction | Action ): MyListState {
+export default function myListReducer(
+  state: MyListState = initialState,
+  action: MyListAction | Action,
+): MyListState {
   switch (action.type) {
     case TOGGLE_MY_LIST: {
       const movie = (action as MyListAction).payload;

@@ -6,7 +6,7 @@ export type MovieFormValues = {
   stars: number;
   image: FileList; // input type="file" ให้ค่าเป็น FileList
   release_date: string;
-  runtime: number
+  runtime: number;
 };
 
 export type MovieFormProps = {

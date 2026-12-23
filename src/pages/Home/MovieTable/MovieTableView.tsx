@@ -26,23 +26,23 @@ export default function MovieTableView() {
     });
   };
 
-// eslint-disable-next-line no-useless-assignment
-let isPending = false;
-switch (category) {
-  case "topRated":
-    isPending = isTopRatedPending;
-    break;
-  case "popular":
-    isPending = isPopularPending;
-    break;
-  case "trending":
-    isPending = isTrendPending;
-    break;
-  default:
-    // กรณีเลือกเป็นหมวด genre (id ตัวเลข)
-    isPending = isGenrePending;
-    break;
-}
+  // eslint-disable-next-line no-useless-assignment
+  let isPending = false;
+  switch (category) {
+    case "topRated":
+      isPending = isTopRatedPending;
+      break;
+    case "popular":
+      isPending = isPopularPending;
+      break;
+    case "trending":
+      isPending = isTrendPending;
+      break;
+    default:
+      // กรณีเลือกเป็นหมวด genre (id ตัวเลข)
+      isPending = isGenrePending;
+      break;
+  }
   if (isPending) return <div>Loading...</div>;
 
   return (

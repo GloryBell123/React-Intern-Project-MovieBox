@@ -108,9 +108,7 @@ export default function MovieModalViewModel({ movieId }: { movieId: MovieId }) {
 
   const handleDeleteCustomList = () => {
     if (!movieDetail) return;
-    const confirmed = window.confirm(
-      `ต้องการลบ ${movieDetail.title} ใช่ไหม?`,
-    );
+    const confirmed = window.confirm(`ต้องการลบ ${movieDetail.title} ใช่ไหม?`);
     if (!confirmed) return;
     dispatch(deleteCustomMovie(String(movieDetail.id)));
     handleOnCloseModal();

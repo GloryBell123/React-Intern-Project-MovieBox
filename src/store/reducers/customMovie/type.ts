@@ -1,6 +1,6 @@
-export const ADD_CUSTOM_MOVIE = 'customMovies/ADD';
-export const EDIT_CUSTOM_MOVIE = 'customMovies/EDIT';
-export const DELETE_CUSTOM_MOVIE = 'customMovies/DELETE';
+export const ADD_CUSTOM_MOVIE = "customMovies/ADD";
+export const EDIT_CUSTOM_MOVIE = "customMovies/EDIT";
+export const DELETE_CUSTOM_MOVIE = "customMovies/DELETE";
 
 export type CustomMovie = {
   id: string; // "custom-1733300000000"
@@ -8,9 +8,9 @@ export type CustomMovie = {
   image: string; // base64
   vote_average: number; // 1–10
   release_date: string;
-  rating: number;  // ไม่ใช้
+  rating: number; // ไม่ใช้
   overview: string;
-  runtime: number
+  runtime: number;
   isCustom: boolean;
 };
 

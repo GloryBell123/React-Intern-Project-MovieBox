@@ -4,7 +4,7 @@ import {
   DELETE_CUSTOM_MOVIE,
   type CustomMoviesAction,
   type CustomMoviesState,
-} from './type';
+} from "./type";
 
 const initialState: CustomMoviesState = { items: [] };
 
@@ -18,10 +18,15 @@ export default function customMoviesReducer(
     case EDIT_CUSTOM_MOVIE:
       return {
         ...state,
-        items: state.items.map((movie) => (movie.id === action.payload.id ? action.payload : movie)),
+        items: state.items.map((movie) =>
+          movie.id === action.payload.id ? action.payload : movie,
+        ),
       };
     case DELETE_CUSTOM_MOVIE:
-      return { ...state, items: state.items.filter((movie) => movie.id !== action.payload) };
+      return {
+        ...state,
+        items: state.items.filter((movie) => movie.id !== action.payload),
+      };
     default:
       return state;
   }

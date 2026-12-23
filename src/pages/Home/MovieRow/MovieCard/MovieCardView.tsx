@@ -7,12 +7,14 @@ export default function MovieCardView({
   data,
   retry,
   handleOnClickMovie,
+  handleOnClickNextPage,
+  tagName,
 }: MovieRowProps) {
   if (isPending) return <div>Loading...</div>;
   if (isError) return <button onClick={() => retry()}>Retry</button>;
 
   return (
-    <div className="flex flex-row w-full max-w-full gap-5 overflow-x-auto p-3 bg-[#2d2d2d]">
+    <div className="flex flex-row w-full max-w-full gap-5 overflow-x-auto p-3 bg-[#2d2d2d] relative">
       {" "}
       {/* Main Container */}
       {data.map((d) => (
@@ -64,6 +66,12 @@ export default function MovieCardView({
           </div>
         </button>
       ))}
+      <div className="flex top-1/2 right-0 -translate-x-1 translate-y-16 z-40 h-[50%]">
+        <button
+          onClick={() => handleOnClickNextPage(tagName)}
+          className="p-2 border bg-black cursor-pointer hover:scale-110 rounded-lg"
+        >{`>`}</button>
+      </div>
     </div>
   );
 }

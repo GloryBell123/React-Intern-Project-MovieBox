@@ -7,7 +7,7 @@ const NavbarView = () => {
   const { pathname } = useLocation();
   const isHomePage = pathname === "/";
   const isMyList = pathname === "/MyList";
-  const isAddMovie = pathname === "/addMovie"
+  const isAddMovie = pathname === "/addMovie";
 
   return (
     <div className="flex flex-row justify-between items-center bg-[#0b0b0b]">
@@ -33,8 +33,9 @@ const NavbarView = () => {
         >
           My List
         </Link>
-        <Link to="/addMovie"
-              className={`text-[#a3a3a3] text-[14px] sm:text-[20px] ${isAddMovie ? "text-white" : ""}`}
+        <Link
+          to="/addMovie"
+          className={`text-[#a3a3a3] text-[14px] sm:text-[20px] ${isAddMovie ? "text-white" : ""}`}
         >
           + เพิ่มหนัง
         </Link>

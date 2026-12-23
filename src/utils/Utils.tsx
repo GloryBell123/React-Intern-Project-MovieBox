@@ -6,8 +6,8 @@ function checkResponse(response: Response) {
 }
 
 function movieImage(backdrop: string | undefined | unknown) {
-  const img = `https://image.tmdb.org/t/p/w500/${backdrop}`
-  return img
+  const img = `https://image.tmdb.org/t/p/w500/${backdrop}`;
+  return img;
 }
 
 function runtimeConvert(runtime: number) {
@@ -17,8 +17,8 @@ function runtimeConvert(runtime: number) {
 }
 
 function trailerLink(key: string) {
-  const link = `https://www.youtube.com/embed/${key}`
-  return link
+  const link = `https://www.youtube.com/embed/${key}`;
+  return link;
 }
 
 function readImageAsBase64(file: File): Promise<string> {
@@ -30,4 +30,10 @@ function readImageAsBase64(file: File): Promise<string> {
   });
 }
 
-export { checkResponse, movieImage, runtimeConvert, trailerLink, readImageAsBase64 };
+export {
+  checkResponse,
+  movieImage,
+  runtimeConvert,
+  trailerLink,
+  readImageAsBase64,
+};

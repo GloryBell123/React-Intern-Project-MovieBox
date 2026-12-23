@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
-:root{
-    background-color: #141414;
+:root {
+  background-color: #141414;
 }
 
 .ant-pagination .ant-pagination-item-active {
-    font-weight: 700;
-    font-size: 18px;
+  font-weight: 700;
+  font-size: 18px;
 }
 
 .ant-pagination .ant-pagination-item-active:hover {
-    background-color: red;
-    scale: 1.2;
+  background-color: red;
+  scale: 1.2;
 }
 
 .ant-pagination .ant-pagination-item:not(.ant-pagination-item-active):hover {
@@ -19,18 +19,24 @@
   scale: 1.2;
 }
 
-.ant-pagination .ant-pagination-jump-next .ant-pagination-item-container .ant-pagination-item-ellipsis {
-    color: white;
+.ant-pagination
+  .ant-pagination-jump-next
+  .ant-pagination-item-container
+  .ant-pagination-item-ellipsis {
+  color: white;
 }
 
-.ant-pagination .ant-pagination-jump-prev .ant-pagination-item-container .ant-pagination-item-ellipsis {
-    color: white;
+.ant-pagination
+  .ant-pagination-jump-prev
+  .ant-pagination-item-container
+  .ant-pagination-item-ellipsis {
+  color: white;
 }
 
 .ant-pagination .ant-pagination-next .ant-pagination-item-link {
-    color: white;
+  color: white;
 }
 
 .ant-pagination .ant-pagination-prev .ant-pagination-item-link {
-    color: white;
+  color: white;
 }

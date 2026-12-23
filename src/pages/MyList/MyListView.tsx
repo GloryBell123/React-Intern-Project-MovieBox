@@ -24,11 +24,13 @@ export default function MyListView() {
 
       <div className="flex flex-col">
         <div className="flex flex-row gap-10 items-center">
-          <div className="flex text-white font-bold text-[30px]">Custom List</div>
+          <div className="flex text-white font-bold text-[30px]">
+            Custom List
+          </div>
           <div className="flex text-[#919191] font-semibold text-[22px]">
             {customItems.length} เรื่อง
           </div>
-        </div>  
+        </div>
         <CustomCardView
           customItems={customItems}
           handleOnClickMovie={handleOnClickMovie}
