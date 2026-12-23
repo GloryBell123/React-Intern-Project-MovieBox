@@ -29,7 +29,7 @@ export default function MovieModalViewModel({ movieId }: { movieId: MovieId }) {
     }
   };
 
-  const isFetchableId = typeof movieId === "number" && Number.isFinite(movieId);
+  const isFetchableId = typeof movieId === "number" && Number.isFinite(movieId); // เช็คว่าอยู่หน้า home หรือ my list
 
   const customItems = useSelector(
     (state: RootState) => state.customMoviesReducer.items,
@@ -52,8 +52,6 @@ export default function MovieModalViewModel({ movieId }: { movieId: MovieId }) {
         typeof movieId === "string" &&
         movieId.includes("custom")
       ) {
-        console.log(customItems);
-        console.log(movieId);
         return customMovie;
       } else if (isFetchableId) {
         return (await getMovieDetail(movieId!)) as MovieDetail;

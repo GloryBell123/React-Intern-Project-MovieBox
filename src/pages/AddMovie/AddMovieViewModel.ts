@@ -9,6 +9,7 @@ import { addCustomMovie } from "../../store/reducers/customMovie/action";
 import { editCustomMovie } from "../../store/reducers/customMovie/action";
 import { type CustomMovie } from "../../store/reducers/customMovie/type";
 import { readImageAsBase64 } from "../../utils/Utils";
+import dayjs from "dayjs";
 
 export function AddMovieViewModel({ editing }: MovieFormProps) {
   const dispatch = useDispatch<AppDispatch>();
@@ -25,7 +26,7 @@ export function AddMovieViewModel({ editing }: MovieFormProps) {
           title: editing.title,
           overview: editing.overview,
           stars: editing.vote_average,
-          release_date: editing.release_date,
+          release_date: dayjs(editing.release_date).format("DD/MM/YYYY"),
           runtime: editing.runtime,
         }
       : undefined,

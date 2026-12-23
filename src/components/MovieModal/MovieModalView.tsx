@@ -20,7 +20,6 @@ function MovieModalView({ movieId }: { movieId: MovieId }) {
     handleEditCustomList,
   } = MovieModalViewModel({ movieId });
 
-  console.log(movieDetail);
   const image =
     typeof movieDetail === "object" && "backdrop_path" in movieDetail
       ? movieImage(movieDetail.backdrop_path)
@@ -30,7 +29,7 @@ function MovieModalView({ movieId }: { movieId: MovieId }) {
 
   if (isPending)
     return (
-      <div className="flex justify-center items-center fixed inset-0 bg-black/70">
+      <div className="flex justify-center items-center fixed inset-0 bg-black/70 text-white">
         Loading Detail...
       </div>
     );
@@ -59,7 +58,7 @@ function MovieModalView({ movieId }: { movieId: MovieId }) {
           </div>
           <button
             onClick={handleOnCloseModal}
-            className="flex border rounded-full sm:w-8 sm:h-8 w-5 h-5 items-center justify-center cursor-pointer hover:bg-gray-700 absolute top-3 right-3"
+            className="flex border rounded-full sm:w-8 sm:h-8 w-5 h-5 items-center justify-center cursor-pointer hover:bg-[#b8b8b8] bg-white font-bold absolute top-3 right-3"
           >
             X
           </button>
