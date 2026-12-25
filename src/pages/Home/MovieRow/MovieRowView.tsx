@@ -1,10 +1,13 @@
-import { useEffect } from "react";
 import HomeViewModel from "../HomeViewModel.ts";
+import {
+  MovieRowViewModel,
+  GenreMovieRowViewModel,
+} from "./MovieRowViewModel.ts";
 import MovieCard from "./MovieCard/MovieCardView.tsx";
 import { type Genre, type Result } from "../../../types/service.ts";
-import { useFetchData } from "../../../hooks/useFectchMovie.ts";
+import IsLoadingCard from "../../../components/IsLoading/IsLoadingCard.tsx";
 
-function GenreMovieRow({
+function GenreMovieRowView({
   genre,
   page,
   rowData,
@@ -17,19 +20,12 @@ function GenreMovieRow({
   onLoaded: (tagName: string, results?: Result[]) => void;
   handleOnClickNextPage: (tagName: string) => void;
 }) {
-  const tagName = genre.name;
-  const { selectMovie, handleOnClickMovie } = HomeViewModel(
-    genre.id,
-    page,
+  const { selectMovie, handleOnClickMovie } = HomeViewModel();
+  const {
+    genre: genreQuery,
     tagName,
-  );
-  const { genre: genreQuery } = useFetchData(genre.id, page);
-
-  useEffect(() => {
-    onLoaded(tagName, genreQuery.data?.results);
-  }, [genreQuery.data, tagName, onLoaded]);
-
-  const data = rowData.length > 0 ? rowData : (genreQuery.data?.results ?? []);
+    data,
+  } = GenreMovieRowViewModel(genre, page, rowData, onLoaded);
 
   return (
     <div className="flex flex-col">
@@ -54,41 +50,28 @@ function GenreMovieRow({
 }
 
 export default function MovieRowView() {
+  const { selectMovie, handleOnClickMovie } = HomeViewModel();
+
   const {
-    pagesByTag,
-    itemsByTag,
     appendItemsForTag,
-    selectMovie,
-    handleOnClickMovie,
+    itemsByTag,
+    pagesByTag,
     handleOnClickNextPage,
-  } = HomeViewModel();
+    trending,
+    popular,
+    topRated,
+    genreList,
+    trendingData,
+    popularData,
+    topRatedData,
+  } = MovieRowViewModel();
 
-  const trendingPage = pagesByTag["Trending"] ?? 1;
-  const popularPage = pagesByTag["Popular"] ?? 1;
-  const topRatedPage = pagesByTag["TopRated"] ?? 1;
-
-  const { trending } = useFetchData(undefined, trendingPage);
-  const { popular } = useFetchData(undefined, popularPage);
-  const { topRated } = useFetchData(undefined, topRatedPage);
-  const { genreList } = useFetchData();
-
-  useEffect(() => {
-    appendItemsForTag("Trending", trending.data?.results);
-  }, [trending.data, appendItemsForTag]);
-
-  useEffect(() => {
-    appendItemsForTag("Popular", popular.data?.results);
-  }, [popular.data, appendItemsForTag]);
-
-  useEffect(() => {
-    appendItemsForTag("TopRated", topRated.data?.results);
-  }, [topRated.data, appendItemsForTag]);
-
-  const trendingData = itemsByTag?.["Trending"] ?? trending.data?.results ?? [];
-  const popularData = itemsByTag?.["Popular"] ?? popular.data?.results ?? [];
-  const topRatedData = itemsByTag?.["TopRated"] ?? topRated.data?.results ?? [];
-
-  if (genreList.isPending) return <div>Loading Row...</div>;
+  if (genreList.isPending)
+    return (
+      <div>
+        <IsLoadingCard />
+      </div>
+    );
   if (genreList.isError)
     return <button onClick={() => genreList.refetch()}>Retry</button>;
 
@@ -142,7 +125,7 @@ export default function MovieRowView() {
 
       <div className="flex flex-col gap-10">
         {(genreList.data?.genres ?? []).map((g: Genre) => (
-          <GenreMovieRow
+          <GenreMovieRowView
             key={g.id}
             genre={g}
             page={pagesByTag[g.name] ?? 1}

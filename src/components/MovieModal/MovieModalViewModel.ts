@@ -89,8 +89,8 @@ export default function MovieModalViewModel({ movieId }: { movieId: MovieId }) {
       typeof (movieDetail as CustomMovie).image === "string";
     const image = isCustomImage
       ? (movieDetail as CustomMovie).image
-      : ((movieDetail as MovieDetail).poster_path ??
-        (movieDetail as MovieDetail).backdrop_path);
+      : ((movieDetail as MovieDetail).backdrop_path ??
+        (movieDetail as MovieDetail).poster_path);
     const payload: MyListItem = {
       id: movieDetail.id,
       title: movieDetail.title,

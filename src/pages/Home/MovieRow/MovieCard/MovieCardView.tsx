@@ -1,6 +1,7 @@
 import { movieImage } from "../../../../utils/Utils";
 import { type MovieRowProps } from "../../../../types/MovieCardView";
 import { MovieCardViewModel } from "./MovieCardViewModel.ts";
+import IsLoadingCard from "../../../../components/IsLoading/IsLoadingCard.tsx";
 
 export default function MovieCardView(props: MovieRowProps) {
   const { isPending, isError, data, retry, handleOnClickMovie } = props;
@@ -8,7 +9,12 @@ export default function MovieCardView(props: MovieRowProps) {
   const { overflowRef, handlePrevClick, handleNextClick, isInMyListFnc } =
     MovieCardViewModel(props);
 
-  if (isPending) return <div>Loading...</div>;
+  if (isPending)
+    return (
+      <div>
+        <IsLoadingCard />
+      </div>
+    );
   if (isError) return <button onClick={() => retry()}>Retry</button>;
 
   return (
@@ -25,7 +31,7 @@ export default function MovieCardView(props: MovieRowProps) {
           return (
             <button
               key={d.id}
-              className="group flex flex-col border-5 border-gray-300 rounded-lg
+              className="group flex flex-col
                         hover:border-red-500 hover:border-2 hover:scale-110 hover:z-10 transition-scale duration-200
                         relative shrink-0 w-40 sm:w-80
                         snap-start"
@@ -39,7 +45,7 @@ export default function MovieCardView(props: MovieRowProps) {
                   <img
                     src={movieImage(d.backdrop_path)}
                     alt={d.title}
-                    className="w-full h-full object-cover bg-white"
+                    className="w-full h-full object-cover bg-white rounded-lg"
                   />
                 </div>
               )}

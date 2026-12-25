@@ -36,7 +36,7 @@ export default function CustomCardView({
                   <img
                     src={d.image}
                     alt={d.title}
-                    className="w-full h-full object-cover bg-white"
+                    className="w-full h-44 object-contain bg-black"
                   />
                 </div>
               )}

@@ -1,13 +1,11 @@
 import NavbarViewModel from "./NavbarViewModel";
-import { Link, useLocation } from "react-router";
+import { Link } from "react-router";
 import type { ViewMode } from "../../store/reducers/ui/type";
+import { ConfigProvider, Segmented } from "antd";
 
 const NavbarView = () => {
-  const { viewMode, switchView } = NavbarViewModel();
-  const { pathname } = useLocation();
-  const isHomePage = pathname === "/";
-  const isMyList = pathname === "/MyList";
-  const isAddMovie = pathname === "/addMovie";
+  const { viewMode, switchView, isHomePage, isMyList, isAddMovie } =
+    NavbarViewModel();
 
   return (
     <div className="flex flex-row justify-between items-center bg-[#0b0b0b]">
@@ -16,26 +14,26 @@ const NavbarView = () => {
         <Link
           to="/"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className={`text-[#e3262f] font-bold text-[16px] sm:text-[26px] md:text-[32px] `}
+          className={`text-[#e3262f] font-bold text-[16px] sm:text-[26px] md:text-[32px] font-[Roboto_Mono] tracking-wider`}
         >
           MOVIEBOX
         </Link>
         <Link
           to="/"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className={`text-[#a3a3a3] text-[14px] sm:text-[20px] ${isHomePage ? "text-white" : ""}`}
+          className={`text-[#a3a3a3] text-[14px] sm:text-[20px] ${isHomePage ? "text-white font-semibold" : ""}`}
         >
-          Homepage
+          หน้าแรก
         </Link>
         <Link
           to="/MyList"
-          className={`text-[#a3a3a3] text-[14px] sm:text-[20px] ${isMyList ? "text-white" : ""}`}
+          className={`text-[#a3a3a3] text-[14px] sm:text-[20px] ${isMyList ? "text-white font-semibold" : ""}`}
         >
           My List
         </Link>
         <Link
           to="/addMovie"
-          className={`text-[#a3a3a3] text-[14px] sm:text-[20px] ${isAddMovie ? "text-white" : ""}`}
+          className={`text-[#a3a3a3] text-[14px] sm:text-[20px] ${isAddMovie ? "text-white font-semibold" : ""}`}
         >
           + เพิ่มหนัง
         </Link>
@@ -56,22 +54,32 @@ const NavbarView = () => {
             </select>
           </div>
 
-          {/* medium screen +  */}
-          <div className="hidden md:flex p-4 gap-2">
-            <button
-              className={` rounded-xl hover:bg-amber-100  bg-white py-1 p-2 text-black text-[12px] sm:text-[18px] ${viewMode === "card" ? "border-4 border-red-500" : ""}`}
-              type="button"
-              onClick={() => switchView("card")}
+          {/* medium screen */}
+          <div className="hidden md:flex p-4">
+            <ConfigProvider
+              theme={{
+                components: {
+                  Segmented: {
+                    trackBg: "#1f1f1f",
+                    itemSelectedBg: "#ffffff",
+                    itemSelectedColor: "#000000",
+                    itemColor: "#d4d4d4",
+                    itemHoverColor: "#ffffff",
+                    borderRadius: 9999,
+                  },
+                },
+              }}
             >
-              Card View
-            </button>
-            <button
-              className={` rounded-xl hover:bg-amber-100  bg-white py-1 p-2 text-black text-[12px] sm:text-[18px] ${viewMode === "table" ? "border-4 border-red-500" : ""}`}
-              type="button"
-              onClick={() => switchView("table")}
-            >
-              Table View
-            </button>
+              <Segmented<ViewMode>
+                value={viewMode}
+                onChange={switchView}
+                options={[
+                  { label: "การ์ด", value: "card" },
+                  { label: "ตาราง", value: "table" },
+                ]}
+                className="py-1! text-[16px]! font-semibold! [&_.ant-segmented-item]:px-5! [&_.ant-segmented-item]:rounded-full! [&_.ant-segmented-thumb]:rounded-full!"
+              />
+            </ConfigProvider>
           </div>
         </div>
       )}

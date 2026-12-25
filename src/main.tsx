@@ -11,6 +11,7 @@ import HomeView from "./pages/Home/HomeView.tsx";
 import MyListView from "./pages/MyList/MyListView.tsx";
 import { AddMovieView } from "./pages/AddMovie/AddMovieView.tsx";
 import { EditMovieView } from "./pages/EditMovie/EditMovieView.tsx";
+import FailLoading from "./components/FailLoading/FailLoading.tsx";
 
 const queryClient = new QueryClient();
 
@@ -34,6 +35,10 @@ const router = createBrowserRouter([
       {
         path: "/edit-movie/:id",
         element: <EditMovieView />,
+      },
+      {
+        path: "/*",
+        element: <FailLoading />,
       },
     ],
   },

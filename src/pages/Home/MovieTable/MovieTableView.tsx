@@ -3,6 +3,7 @@ import { flexRender } from "@tanstack/react-table";
 import MovieTableViewModel from "./MovieTableViewModel";
 import { Pagination, ConfigProvider } from "antd";
 import type { PaginationProps } from "antd";
+import IsLoadingTable from "../../../components/IsLoading/IsLoadingTable";
 
 export default function MovieTableView() {
   const {
@@ -43,7 +44,12 @@ export default function MovieTableView() {
       isPending = isGenrePending;
       break;
   }
-  if (isPending) return <div>Loading...</div>;
+  if (isPending)
+    return (
+      <div>
+        <IsLoadingTable />
+      </div>
+    );
 
   return (
     <div className="flex flex-col mx-4 md:mx-10 justify-center gap-5">
